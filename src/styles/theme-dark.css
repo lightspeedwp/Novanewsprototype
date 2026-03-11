@@ -1,0 +1,77 @@
+/* ── Dark Mode Token Overrides ─────────────────────────────────────────────── */
+/* Split from theme.css for memory optimization (2026-03-05)                   */
+/* Contains: .dark selector with all token overrides                           */
+
+.dark {
+  /* Nova News Brand Tokens — Dark */
+  --custom-primary: #d3000d;
+  --custom-primary-2: #d70025;
+  --brand-navy-light: #8eadc8;
+  --brand-navy: #09082f;
+  --base: #0f1923;
+  --base-2: #162233;
+  --base-3: #333333;
+  --contrast: #e8e8ed;
+
+  /* ── Dark Mode Shadow Tokens ─────────────────────────────── */
+  --shadow-dark-100: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-dark-200: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-dark-300: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-dark-400: 0 10px 15px rgba(0, 0, 0, 0.5);
+  --shadow-dark-500: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-dark-600: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-dark-up: 0 -4px 20px rgba(0, 0, 0, 0.4);
+
+  /* ShadCN System Tokens — Dark */
+  --background: #0f1923;
+  --foreground: #e8e8ed;
+  --card: #162233;
+  --card-foreground: #e8e8ed;
+  --popover: #162233;
+  --popover-foreground: #e8e8ed;
+  --primary: #d70025;
+  --primary-foreground: #ffffff;
+  --secondary: #1e3044;
+  --secondary-foreground: #b0c8dc;
+  --muted: #1e3044;
+  --muted-foreground: #95a3b1;
+  --accent: #1e3044;
+  --accent-foreground: #b0c8dc;
+  --destructive: #d3000d;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --input: #253d54;
+  --ring: #d70025;
+  --placeholder: #5a6b7d;
+
+  /* Accessible Text Link Red — Dark Mode */
+  --text-link-red: #d70025;
+
+  /* Focus Ring */
+  --color-focus-ring: #d70025;
+
+  /* Dark Mode WP Shadow Preset Overrides */
+  --wp--preset--shadow--100: var(--shadow-dark-100);
+  --wp--preset--shadow--200: var(--shadow-dark-200);
+  --wp--preset--shadow--300: var(--shadow-dark-300);
+  --wp--preset--shadow--400: var(--shadow-dark-400);
+  --wp--preset--shadow--500: var(--shadow-dark-500);
+  --wp--preset--shadow--600: var(--shadow-dark-600);
+
+  /* Charts — Dark */
+  --chart-1: oklch(0.55 0.25 41.116);
+  --chart-2: oklch(0.65 0.13 184.704);
+  --chart-3: oklch(0.5 0.09 227.392);
+  --chart-4: oklch(0.78 0.17 84.429);
+  --chart-5: oklch(0.72 0.17 70.08);
+
+  /* Sidebar — Dark */
+  --sidebar: #0f1923;
+  --sidebar-foreground: #e8e8ed;
+  --sidebar-primary: #d70025;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e3044;
+  --sidebar-accent-foreground: #e8e8ed;
+  --sidebar-border: #333333;
+  --sidebar-ring: #d70025;
+}

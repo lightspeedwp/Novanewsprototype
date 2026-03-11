@@ -1,0 +1,12 @@
+const fs = require('fs');
+const path = '../src/app/components/parts/Footer.tsx';
+let content = fs.readFileSync(path, 'utf8');
+content = content.replace(/FOOTER_CONTENT/g, 'footerContent');
+content = content.replace(/FOOTER_LINK_COLUMNS/g, 'footerLinkColumns');
+content = content.replace(/FOOTER_NAVIGATION/g, 'footerNavigation');
+content = content.replace(/FOOTER_LEGAL_LINKS/g, 'footerLegalLinks');
+content = content.replace(/getfooterContent/g, 'getFooterContent');
+content = content.replace(/getfooterLinkColumns/g, 'getFooterLinkColumns');
+content = content.replace(/getfooterLegalLinks/g, 'getFooterLegalLinks');
+content = content.replace(/getfooterNavigation/g, 'getFooterNavigation');
+fs.writeFileSync(path, content);

@@ -1,0 +1,209 @@
+/* ── Theme Tokens — CSS Custom Properties ─────────────────────────────────── */
+/* Split from theme.css for memory optimization (2026-03-05)                   */
+/* Contains: @custom-variant, :root light-mode tokens                          */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* nm-theme / Nova News Tokens */
+  --custom-primary: #d3000d; /* Brand Red */
+  --custom-primary-2: #d70025; /* Alt Red (buttons/hover) */
+  --brand-navy-light: #11104d;
+  --brand-navy: #09082f; /* Brand Navy */
+  --brand-navy-dark: #06051f; /* Darkest navy — pressed/active states */
+  --brand-warm-gray: #ebe7e7; /* Warm off-white — social post backgrounds */
+  --competition-dark-from: #2a2518; /* Competition gradient dark-from (dark mode) */
+  --competition-dark-to: #2a1e18; /* Competition gradient dark-to  (dark mode) */
+  --gradient-brand-red: linear-gradient(
+    81.87deg,
+    #ce0400 0.24%,
+    #ff0600 18.33%,
+    #d3000d 45.03%,
+    #801917 71.74%,
+    #420200 99.32%
+  );
+  --base: #ffffff;
+  --base-2: #f0f0f0;
+  --base-3: #959595; /* Border light */
+  --contrast: #2c2c2c;
+
+  /* Typography */
+  --font-inter: "Inter", sans-serif;
+  --font-heading: "Raleway", sans-serif;
+  --font-raleway: var(--font-heading); /* Backwards compat */
+
+  /* ── V2 Typography Scale ─────────────────────────────────── */
+  /* H1: 36px → 48px | line-height: 36px → 48px */
+  --text-h1: clamp(2.25rem, 1.92rem + 1.35vw, 3rem);
+  --lh-h1: clamp(2.5rem, 2.14rem + 1.46vw, 3.25rem);
+  --ls-h1: -0.24px;
+  --fvs-h1: normal;
+
+  /* H2: 28px → 30px | line-height: 32px → 35px */
+  --text-h2: clamp(1.75rem, 1.69rem + 0.22vw, 1.875rem);
+  --lh-h2: clamp(2rem, 1.94rem + 0.25vw, 2.1875rem);
+  --ls-h2: -0.24px;
+  --fvs-h2: normal;
+
+  /* H3: 20px → 24px | line-height: 28px | fluid */
+  --text-h3: clamp(1.25rem, 1.14rem + 0.45vw, 1.5rem);
+  --lh-h3: 1.75rem; /* 28px */
+  --ls-h3: 0;
+  --fvs-h3: normal;
+
+  /* H4: 18px → 20px | line-height: 28px | fluid */
+  --text-h4: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
+  --lh-h4: 1.75rem; /* 28px */
+  --ls-h4: 0;
+  --fvs-h4: normal;
+
+  /* H5: Inter Bold 700 | 16px → 18px | line-height: 24px | fluid */
+  --text-h5: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
+  --lh-h5: 1.5rem; /* 24px */
+  --ls-h5: -0.09px;
+
+  /* H6: Inter SemiBold 600 | 16px | line-height: 24px | UPPERCASE */
+  --text-h6: 1rem; /* 16px */
+  --lh-h6: 1.5rem; /* 24px */
+  --ls-h6: 0.8px;
+
+  /* Body — Inter Regular 400 */
+  --text-p1: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
+  --lh-p1: 1.6875rem; /* 27px */
+
+  --text-p2: 1rem; /* 16px */
+  --lh-p2: 1.5rem; /* 24px */
+
+  --text-p3: 0.875rem; /* 14px */
+  --lh-p3: 1.375rem; /* 22px */
+
+  --text-p4: 0.75rem; /* 12px */
+  --lh-p4: 1.125rem; /* 18px */
+
+  --text-small: 0.6875rem; /* 11px */
+  --lh-small: 1rem; /* 16px */
+
+  /* Compact Card Heading */
+  --text-h-compact: 1rem; /* 16px */
+  --lh-h-compact: 1.5rem; /* 24px */
+  --fvs-h-compact: normal;
+  --ls-h-compact: 0;
+
+  /* ShadCN / System Defaults */
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: #2c2c2c;
+  --card: #ffffff;
+  --card-foreground: #2c2c2c;
+  --popover: #ffffff;
+  --popover-foreground: #2c2c2c;
+  --primary: #d70025; /* Primary Button/Action */
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #09082f;
+  --muted: #f0f0f0;
+  --muted-foreground: #636375;
+  --accent: #f0f0f0;
+  --accent-foreground: #11104d;
+  --destructive: #d3000d;
+  --destructive-foreground: #ffffff;
+  --border: #959595;
+  --input: #dddddd;
+  --ring: #d70025;
+
+  /* Accessible Text Link Red */
+  --text-link-red: #d3000d;
+
+  /* Focus Ring */
+  --color-focus-ring: #d70025;
+
+  --radius: 0.5rem;
+
+  /* Spacing */
+  --space-10: 0.25rem;
+  --space-20: 0.5rem;
+  --space-30: 0.75rem;
+  --space-40: 1rem;
+  --space-50: 1.25rem;
+  --space-60: 1.5rem;
+  --space-80: 2rem;
+  --space-100: 2.5rem;
+
+  /* Charts */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #09082f;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* ── WordPress Preset Bridge Variables ────────────────────────── */
+  --wp--preset--color--base: var(--base);
+  --wp--preset--color--base-2: var(--base-2);
+  --wp--preset--color--base-3: var(--base-3);
+  --wp--preset--color--contrast: var(--contrast);
+  --wp--preset--color--contrast-2: var(--muted-foreground);
+  --wp--preset--color--primary: var(--custom-primary);
+  --wp--preset--color--primary-hover: var(--custom-primary-2);
+  --wp--preset--color--brand-navy: var(--brand-navy);
+  --wp--preset--color--brand-navy-light: var(--brand-navy-light);
+  --wp--preset--color--foreground: var(--foreground);
+  --wp--preset--color--background: var(--background);
+  --wp--preset--color--card: var(--card);
+  --wp--preset--color--card-foreground: var(--card-foreground);
+  --wp--preset--color--muted: var(--muted);
+  --wp--preset--color--muted-foreground: var(--muted-foreground);
+  --wp--preset--color--accent: var(--accent);
+  --wp--preset--color--accent-foreground: var(--accent-foreground);
+  --wp--preset--color--border: var(--border);
+  --wp--preset--color--input: var(--input);
+  --wp--preset--color--destructive: var(--destructive);
+  --wp--preset--color--text-link: var(--text-link-red);
+
+  --wp--preset--gradient--brand-red: var(--gradient-brand-red);
+
+  --wp--preset--font-family--brand-heading: var(--font-heading);
+  --wp--preset--font-family--brand-sans: var(--font-inter);
+
+  --wp--preset--font-size--100: var(--text-small);
+  --wp--preset--font-size--200: var(--text-p4);
+  --wp--preset--font-size--300: var(--text-p3);
+  --wp--preset--font-size--400: var(--text-p2);
+  --wp--preset--font-size--500: var(--text-p1);
+  --wp--preset--font-size--600: var(--text-h4);
+  --wp--preset--font-size--700: var(--text-h3);
+  --wp--preset--font-size--800: var(--text-h2);
+  --wp--preset--font-size--900: var(--text-h1);
+
+  --wp--custom--line-height--100: var(--lh-small);
+  --wp--custom--line-height--200: var(--lh-p4);
+  --wp--custom--line-height--300: var(--lh-p3);
+  --wp--custom--line-height--400: var(--lh-p2);
+  --wp--custom--line-height--500: var(--lh-p1);
+  --wp--custom--line-height--600: var(--lh-h4);
+  --wp--custom--line-height--700: var(--lh-h3);
+  --wp--custom--line-height--800: var(--lh-h2);
+  --wp--custom--line-height--900: var(--lh-h1);
+
+  --wp--custom--line-height--x-small: var(--lh-small);
+  --wp--custom--line-height--small: var(--lh-p3);
+  --wp--custom--line-height--base: var(--lh-p2);
+  --wp--custom--line-height--medium: var(--lh-p1);
+  --wp--custom--line-height--large: var(--lh-h4);
+  --wp--custom--line-height--x-large: var(--lh-h3);
+  --wp--custom--line-height--xx-large: var(--lh-h2);
+  --wp--custom--line-height--xxx-large: var(--lh-h1);
+
+  --wp--custom--letter-spacing--xxx-large: var(--ls-h1);
+  --wp--custom--letter-spacing--xx-large: var(--ls-h2);
+  --wp--custom--letter-spacing--x-large: 0;
+  --wp--custom--letter-spacing--large: 0;
+}
