@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { Trophy, Clock } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { getActiveCompetitions } from '../../data/competitions';
@@ -14,7 +14,7 @@ export const SidebarFeaturedCompetition = () => {
     <>
       <Link 
         to={`/kompetisies/${competition.slug}`}
-        className="group block rounded-lg overflow-hidden border border-gray-200 dark:border-border shadow-sm dark:shadow-[var(--shadow-dark-200)] hover:shadow-md transition-shadow"
+        className="group block overflow-hidden border border-gray-200 dark:border-border shadow-sm dark:shadow-[var(--shadow-dark-200)] hover:shadow-md transition-shadow"
       >
         <div className="relative h-36 overflow-hidden">
           <ImageWithFallback
@@ -23,9 +23,9 @@ export const SidebarFeaturedCompetition = () => {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          <span className="absolute top-2 left-2 inline-flex items-center gap-1 bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+          <span className="absolute top-2 left-2 inline-flex items-center gap-1 bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 uppercase tracking-wide">
             <Trophy size={10} />
-            {t('home.sidebar.competitions.badge')}
+            Win
           </span>
         </div>
         <div className="bg-white dark:bg-card px-4 py-3">
@@ -36,7 +36,7 @@ export const SidebarFeaturedCompetition = () => {
             <Clock size={11} className="shrink-0" />
             {t('home.sidebar.competitions.closingPrefix')} {competition.closingDate}
           </p>
-          <span className="block w-full text-center py-1.5 bg-brand-red text-white rounded text-xs font-bold group-hover:bg-brand-red-hover transition-colors">
+          <span className="block w-full text-center py-1.5 bg-brand-red text-white text-xs font-bold group-hover:bg-brand-red-hover transition-colors">
             {t('home.sidebar.competitions.button')}
           </span>
         </div>

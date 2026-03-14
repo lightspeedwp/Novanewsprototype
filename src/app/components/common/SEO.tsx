@@ -44,7 +44,7 @@ export const SEO = ({
   const fullTitle = title ? `${title} | Nova News` : 'Nova News - News you can trust';
   
   // Construct canonical URL
-  const baseUrl = 'https://diepapier.co.za'; // Update with your actual domain
+  const baseUrl = 'https://novanews.co.za';
   const canonicalUrl = canonical || `${baseUrl}${location.pathname}`;
   
   // Construct full image URL
@@ -130,7 +130,7 @@ export const SEO = ({
       themeColor.setAttribute('name', 'theme-color');
       document.head.appendChild(themeColor);
     }
-    themeColor.setAttribute('content', '#E82C27');
+    themeColor.setAttribute('content', '#D3000D');
 
   }, [fullTitle, description, keywords, image, author, publishedTime, modifiedTime, type, canonicalUrl, fullImageUrl, noindex]);
 
@@ -161,7 +161,7 @@ export const generateArticleStructuredData = (article: {
   imageUrl: string;
   category: string;
 }) => {
-  const baseUrl = 'https://diepapier.co.za';
+  const baseUrl = 'https://novanews.co.za';
   
   const structuredData = {
     "@context": "https://schema.org",
@@ -199,4 +199,69 @@ export const generateArticleStructuredData = (article: {
     document.head.appendChild(scriptTag);
   }
   scriptTag.textContent = JSON.stringify(structuredData);
+};
+
+/**
+ * React component to generate structured data for articles.
+ * Uses a dedicated script#ld-json-article tag to avoid conflicting
+ * with the global WebSite/Organization/BreadcrumbList schemas
+ * injected by the useRouteSEO hook.
+ */
+export const ArticleStructuredData: React.FC<{
+  title: string;
+  description: string;
+  author: string;
+  publishedTime: string;
+  modifiedTime?: string;
+  imageUrl?: string;
+  category: string;
+}> = ({
+  title,
+  description,
+  author,
+  publishedTime,
+  modifiedTime,
+  imageUrl,
+  category
+}) => {
+  const baseUrl = 'https://novanews.co.za';
+  
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": title,
+    "description": description,
+    "image": imageUrl ? (imageUrl.startsWith('http') ? imageUrl : `${baseUrl}${imageUrl}`) : undefined,
+    "datePublished": publishedTime,
+    "author": {
+      "@type": "Person",
+      "name": author
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Nova News",
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${baseUrl}/logo.png`
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": window.location.href
+    },
+    "articleSection": category
+  };
+
+  // Use a dedicated ID so we don't overwrite global schemas from useRouteSEO
+  const scriptId = 'ld-json-article';
+  let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
+  if (!scriptTag) {
+    scriptTag = document.createElement('script');
+    scriptTag.id = scriptId;
+    scriptTag.setAttribute('type', 'application/ld+json');
+    document.head.appendChild(scriptTag);
+  }
+  scriptTag.textContent = JSON.stringify(structuredData);
+
+  return null; // This component doesn't render anything
 };

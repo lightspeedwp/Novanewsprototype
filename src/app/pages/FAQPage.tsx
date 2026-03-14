@@ -140,16 +140,16 @@ export const FAQPage = () => {
   return (
     <div className="bg-gray-50 dark:bg-background min-h-screen">
       <SEO
-        title="Algemene vrae - Die Papier"
-        description="Vind antwoorde op algemene vrae oor Die Papier, intekeninge, aflewering, advertering en meer."
-        keywords="algemene vrae, faq, die papier, hulp, kontak, aflewering, inteken, adverteer"
+        title="Algemene vrae - Nova News"
+        description="Vind antwoorde op algemene vrae oor Nova News, intekeninge, aflewering, advertering en meer."
+        keywords="algemene vrae, faq, nova news, hulp, kontak, aflewering, inteken, adverteer"
       />
 
       <PageContainer breadcrumbs={[{ label: 'Algemene vrae' }]} noPadding />
 
       <ContentHero 
-        title="Algemene vrae"
-        subtitle="Hier vind jy antwoorde op die mees algemene vrae oor Die Papier – 'n nuwe Afrikaanse koerant wat op 6 Maart 2026 op die rakke én aanlyn verskyn."
+        title="Algemene vrae" 
+        subtitle="Hier vind jy antwoorde op die mees algemene vrae oor Nova News – 'n nuwe Afrikaanse koerant wat op 6 Maart 2026 op die rakke én aanlyn verskyn."
         image={faqHeroImage}
       />
 
@@ -235,10 +235,10 @@ export const FAQPage = () => {
                       {section.items.map((item) => (
                         <AccordionItem key={item.id} value={item.id}>
                           <AccordionTrigger className="px-6 py-4 text-left hover:text-primary dark:hover:text-primary hover:no-underline data-[state=open]:text-primary dark:data-[state=open]:text-primary font-medium">
-                            <span dangerouslySetInnerHTML={{ __html: item.question.replace('Die Papier', '<em>Die Papier</em>') }} />
+                            <span dangerouslySetInnerHTML={{ __html: item.question.replace('Nova News', '<em>Nova News</em>') }} />
                           </AccordionTrigger>
                           <AccordionContent className="px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
-                            <div dangerouslySetInnerHTML={{ __html: item.answer.replace('Die Papier', '<em>Die Papier</em>') }} />
+                            <div dangerouslySetInnerHTML={{ __html: item.answer.replace('Nova News', '<em>Nova News</em>') }} />
                           </AccordionContent>
                         </AccordionItem>
                       ))}

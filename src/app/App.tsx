@@ -1,7 +1,6 @@
 import React from 'react';
 import { RouterProvider } from 'react-router';
 import { router } from './routes';
-import { LanguageProvider } from './context/LanguageContext';
 
 /**
  * App — root component for Nova News.
@@ -9,11 +8,7 @@ import { LanguageProvider } from './context/LanguageContext';
  * Uses React Router v7 Data Mode (RouterProvider).
  */
 function App() {
-  return (
-    <LanguageProvider>
-      <RouterProvider router={router} />
-    </LanguageProvider>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

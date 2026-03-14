@@ -32,7 +32,7 @@ export const ArticleCard = ({ id, title, excerpt, category, image, date, author,
           )}
         </div>
 
-        {/* Title - 24px Roboto Serif SemiBold like NovaNews */}
+        {/* Title - Raleway semibold, fluid size (24px) */}
         <h3
           className="text-xl sm:text-2xl font-normal text-contrast dark:text-foreground line-clamp-2 group-hover:text-brand-red dark:group-hover:text-primary transition-colors font-heading"
           style={{ fontVariationSettings: "var(--fvs-h3)", lineHeight: 'var(--lh-h3)', letterSpacing: 'var(--ls-h3)' }}

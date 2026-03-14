@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback, memo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '../ui/button';
 import { TOP_STORIES, LATEST_NEWS } from '../../data/articles';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { generateArticleSlug } from '../../utils/slugify';
 import { HeroSlideCard } from '../common/HeroSlideCard';
 import { useLanguage } from '../../context/LanguageContext';
@@ -40,7 +41,7 @@ export const HeroSlider = () => {
         <div className="flex flex-col lg:flex-row lg:h-[440px] gap-0">
           {/* Slider — fills remaining space */}
           <div
-            className="flex-1 min-w-0 relative overflow-hidden rounded-lg lg:rounded-r-none shadow-sm dark:shadow-[var(--shadow-dark-200)]"
+            className="flex-1 min-w-0 relative overflow-hidden shadow-sm dark:shadow-[var(--shadow-dark-200)]"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
@@ -57,20 +58,24 @@ export const HeroSlider = () => {
               fillHeight
             >
               {/* Navigation Arrows */}
-              <button
+              <Button
                 onClick={(e) => { e.preventDefault(); prev(); }}
-                className="absolute left-3 bottom-3 w-10 h-10 rounded-md bg-black/50 text-white/80 flex items-center justify-center hover:bg-black/70 hover:text-white transition-colors backdrop-blur-sm z-10 p-2"
+                variant="ghost"
+                size="icon"
+                className="absolute left-3 bottom-3 w-10 h-10 bg-black/50 text-white/80 hover:bg-black/70 hover:text-white transition-colors backdrop-blur-sm z-10"
                 aria-label="Vorige"
               >
-                <ChevronLeft size={22} />
-              </button>
-              <button
+                <ChevronLeft size={20} />
+              </Button>
+              <Button
                 onClick={(e) => { e.preventDefault(); next(); }}
-                className="absolute right-3 bottom-3 w-10 h-10 rounded-md bg-black/50 text-white/80 flex items-center justify-center hover:bg-black/70 hover:text-white transition-colors backdrop-blur-sm z-10 p-2"
+                variant="ghost"
+                size="icon"
+                className="absolute right-3 bottom-3 w-10 h-10 bg-black/50 text-white/80 hover:bg-black/70 hover:text-white transition-colors backdrop-blur-sm z-10"
                 aria-label="Volgende"
               >
-                <ChevronRight size={22} />
-              </button>
+                <ChevronRight size={20} />
+              </Button>
 
               {/* Dots */}
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
@@ -78,7 +83,7 @@ export const HeroSlider = () => {
                   <button
                     key={i}
                     onClick={() => goTo(i)}
-                    className={`h-1.5 rounded-full transition-[width,background-color] ${
+                    className={`h-1.5 transition-[width,background-color] ${
                       i === current ? 'w-6 bg-brand-red' : 'w-1.5 bg-white/40 hover:bg-white/70'
                     }`}
                     aria-label={`Skuif ${i + 1}`}
@@ -99,10 +104,10 @@ export const HeroSlider = () => {
 const NuusflitseSidebar = memo(() => {
   const { t } = useLanguage();
   return (
-  <aside className="hidden lg:flex flex-col w-[300px] shrink-0 bg-white dark:bg-card rounded-r-2xl border border-l-0 border-gray-200 dark:border-border shadow-sm dark:shadow-[var(--shadow-dark-200)]">
+  <aside className="hidden lg:flex flex-col w-[300px] shrink-0 bg-white dark:bg-card border border-l-0 border-gray-200 dark:border-border shadow-sm dark:shadow-[var(--shadow-dark-200)]">
     {/* Header */}
     <div className="flex items-center gap-3 px-6 pt-6 pb-4">
-      <div className="w-1.5 self-stretch bg-brand-red rounded-full" />
+      <div className="w-1.5 self-stretch bg-brand-red" />
       <h3 className="font-normal text-brand-navy dark:text-foreground font-heading">
         {t('home.nuusflitse')}
       </h3>
@@ -134,7 +139,7 @@ const NuusflitseSidebar = memo(() => {
     <div className="px-6 pb-6 pt-3">
       <Link
         to="/nuus"
-        className="flex items-center justify-center w-full py-2.5 text-sm font-bold text-brand-navy dark:text-foreground border border-gray-300 dark:border-border rounded-lg hover:bg-brand-navy dark:hover:bg-muted hover:text-white hover:border-brand-navy dark:hover:border-border transition-colors"
+        className="flex items-center justify-center w-full py-2.5 text-sm font-bold text-brand-navy dark:text-foreground border border-gray-300 dark:border-border hover:bg-brand-navy dark:hover:bg-muted hover:text-white hover:border-brand-navy dark:hover:border-border transition-colors"
       >
         {t('home.loadMore')}
       </Link>
@@ -148,10 +153,10 @@ NuusflitseSidebar.displayName = 'NuusflitseSidebar';
 const NuusflitseMobile = memo(() => {
   const { t } = useLanguage();
   return (
-  <div className="lg:hidden bg-gray-50 dark:bg-card border border-gray-200 dark:border-border border-b-0 rounded-t-lg px-4 py-3">
+  <div className="lg:hidden bg-gray-50 dark:bg-card border border-gray-200 dark:border-border border-b-0 px-4 py-3">
     {/* Header */}
     <div className="flex items-center gap-2 mb-2">
-      <div className="w-1 h-6 bg-brand-red rounded-full shrink-0" />
+      <div className="w-1 h-6 bg-brand-red shrink-0" />
       <h3
         className="font-normal text-brand-navy dark:text-foreground font-heading text-xl"
         style={{ fontVariationSettings: "var(--fvs-h3)", lineHeight: 'var(--lh-h3)', letterSpacing: 'var(--ls-h3)' }}

@@ -57,8 +57,6 @@ const WeatherPage = lazy(() => import('./pages/Weather').then(m => ({ default: m
 const TrafficPage = lazy(() => import('./pages/Traffic').then(m => ({ default: m.TrafficPage })));
 
 // Subscribe / Commerce
-const SubscribeEEdition = lazy(() => import('./pages/SubscribeEEdition').then(m => ({ default: m.SubscribeEEdition })));
-const SubscribeDelivery = lazy(() => import('./pages/SubscribeDelivery').then(m => ({ default: m.SubscribeDelivery })));
 const CartPage = lazy(() => import('./pages/Cart').then(m => ({ default: m.CartPage })));
 const CheckoutPage = lazy(() => import('./pages/Checkout').then(m => ({ default: m.CheckoutPage })));
 const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmation').then(m => ({ default: m.OrderConfirmationPage })));
@@ -393,14 +391,14 @@ export const router = createBrowserRouter([
           { path: "policies/returns-policy", Component: ReturnsPolicyPage },
           { path: "policies/complaints-procedure", Component: ComplaintsProcedurePage },
           
-          // Subscribe / Cart
-          { path: "inteken", Component: SubscribeEEdition },
-          { path: "inteken/e-uitgawe", Component: SubscribeEEdition },
-          { path: "inteken/aflewering", Component: SubscribeDelivery },
+          // Subscribe / Cart - REDIRECTS TO E-EDITIONS (FREE ARCHIVE)
+          { path: "inteken", element: <Navigate to="/e-uitgawes" replace /> },
+          { path: "inteken/e-uitgawe", element: <Navigate to="/e-uitgawes" replace /> },
+          { path: "inteken/aflewering", element: <Navigate to="/e-uitgawes" replace /> },
+          { path: "subscribe", element: <Navigate to="/e-uitgawes" replace /> },
+          { path: "subscribe/e-edition", element: <Navigate to="/e-uitgawes" replace /> },
+          { path: "subscribe/delivery", element: <Navigate to="/e-uitgawes" replace /> },
           { path: "mandjie", Component: CartPage },
-          { path: "subscribe", Component: SubscribeEEdition },
-          { path: "subscribe/e-edition", Component: SubscribeEEdition },
-          { path: "subscribe/delivery", Component: SubscribeDelivery },
           { path: "cart", Component: CartPage },
           { path: "basket", Component: CartPage },
           

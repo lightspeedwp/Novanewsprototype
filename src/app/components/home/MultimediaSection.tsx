@@ -1,6 +1,6 @@
 import React from 'react';
-import { Video, Camera, Headphones, Play } from 'lucide-react';
-import { Link } from 'react-router';
+import { Video, Camera, Headphones, Play, Clock } from 'lucide-react';
+import { Link } from '../common/SafeLink';
 import { VIDEO_CONTENT, PHOTO_GALLERIES, PODCASTS } from '../../data/multimedia';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useLanguage } from '../../context/LanguageContext';
@@ -37,9 +37,9 @@ export const MultimediaSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {videos.map((video) => (
               <Link
-                to={`/multimedia/${video.slug}`}
+                to={`/multimedia/video/${video.id}`}
                 key={video.id}
-                className="group bg-white dark:bg-card rounded-lg overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-xl transition-shadow"
+                className="group bg-white dark:bg-card overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-xl transition-shadow"
               >
                 <div className="relative h-48 overflow-hidden">
                   <ImageWithFallback
@@ -49,12 +49,12 @@ export const MultimediaSection = () => {
                   />
                   {/* Play Button Overlay */}
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
-                    <div className="w-16 h-16 rounded-full bg-brand-red flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="w-16 h-16 bg-brand-red flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Play fill="white" className="text-white ml-1" size={24} />
                     </div>
                   </div>
                   {/* Duration Badge */}
-                  <div className="absolute bottom-3 right-3 bg-black/80 text-white px-2 py-1 rounded text-xs font-bold">
+                  <div className="absolute bottom-3 right-3 bg-black/80 text-white px-2 py-1 text-xs font-bold">
                     {video.duration}
                   </div>
                 </div>
@@ -85,7 +85,7 @@ export const MultimediaSection = () => {
                 <Link
                   to={`/multimedia/${gallery.slug}`}
                   key={gallery.id}
-                  className="group bg-white dark:bg-card rounded-lg overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-lg transition-shadow flex"
+                  className="group bg-white dark:bg-card overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-lg transition-shadow flex"
                 >
                   <div className="relative w-32 h-32 flex-shrink-0 overflow-hidden">
                     <ImageWithFallback
@@ -93,7 +93,7 @@ export const MultimediaSection = () => {
                       alt={gallery.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute top-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-xs font-bold">
+                    <div className="absolute top-2 right-2 bg-black/80 text-white px-2 py-1 text-xs font-bold">
                       {gallery.photoCount} foto's
                     </div>
                   </div>
@@ -122,27 +122,29 @@ export const MultimediaSection = () => {
                 <Link
                   to={`/multimedia/${podcast.slug}`}
                   key={podcast.id}
-                  className="group bg-white dark:bg-card rounded-lg overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-lg transition-shadow"
+                  className="group bg-white dark:bg-card overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-lg transition-shadow flex"
                 >
-                  <div className="flex items-center gap-4 p-4">
-                    <div className="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                      <ImageWithFallback
-                        src={podcast.imageUrl}
-                        alt={podcast.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="text-brand-navy dark:text-foreground mb-1 group-hover:text-brand-red transition-colors">
-                        {podcast.title}
-                      </h4>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{podcast.episode}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mb-2">{podcast.description}</p>
-                      <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                        <span className="font-bold">{podcast.duration}</span>
-                        <span>•</span>
-                        <span>{podcast.time}</span>
-                      </div>
+                  <div className="relative w-32 h-32 flex-shrink-0 overflow-hidden">
+                    <ImageWithFallback
+                      src={podcast.imageUrl}
+                      alt={podcast.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  </div>
+                  <div className="p-4 flex-1">
+                    <span className="text-brand-red text-xs font-bold uppercase mb-2 block">
+                      {podcast.episodeNumber}
+                    </span>
+                    <h4 className="text-brand-navy dark:text-foreground mb-2 line-clamp-2 group-hover:text-brand-red transition-colors">
+                      {podcast.title}
+                    </h4>
+                    <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                      <span>{podcast.episodeNumber}</span>
+                      <span>•</span>
+                      <Clock size={12} className="text-gray-400 dark:text-gray-500" />
+                      <span className="font-bold">{podcast.duration}</span>
+                      <span>•</span>
+                      <span>{podcast.time}</span>
                     </div>
                   </div>
                 </Link>

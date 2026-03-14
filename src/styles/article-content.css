@@ -80,7 +80,7 @@
   .article-content a:hover {
     color: var(
       --custom-primary
-    ); /* Hover uses full brand red — acceptable on hover interaction */
+    ); /* #D3000D — hover is interactive, full red acceptable */
   }
 
   /* ── :visited link styles — Intentional Omission ───────────

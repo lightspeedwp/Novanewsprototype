@@ -20,7 +20,7 @@ export const EditionCard = ({
         {/* Small thumbnail */}
         <div className="w-16 h-20 sm:w-20 sm:h-26 rounded overflow-hidden shrink-0 bg-gray-100 dark:bg-muted relative">
           <div className="bg-brand-navy text-center py-0.5">
-            <span className="text-white text-[7px] font-normal font-heading tracking-wide" style={{ fontVariationSettings: "var(--fvs-h4)" }}>DIE PAPIER</span>
+            <span className="text-white text-[7px] font-normal font-heading tracking-wide" style={{ fontVariationSettings: "var(--fvs-h4)" }}>NOVA NEWS</span>
           </div>
           <img
             src={edition.coverImage}
@@ -81,7 +81,7 @@ export const EditionCard = ({
           {/* Header */}
           <div className="bg-brand-navy p-2.5 text-center">
             <h3 className="text-white font-normal text-sm md:text-lg font-heading leading-tight" style={{ fontVariationSettings: "var(--fvs-h3)", letterSpacing: 'var(--ls-h3)' }}>
-              DIE PAPIER
+              NOVA NEWS
             </h3>
             <p className="text-white/70 text-[9px] md:text-[10px] truncate">{edition.title}</p>
           </div>

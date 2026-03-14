@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import { User, TrendingUp } from 'lucide-react';
+import { User, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getArticlesByCategory, getFeaturedArticles } from '../data/categoryArticles';
 import { LATEST_NEWS } from '../data/articles';
 import { ArticleCardProps } from '../types';
@@ -14,8 +14,11 @@ import { injectCollectionPageSchema, cleanupCollectionPageSchema } from '../util
 import { getResponsiveProps } from '../utils/responsiveImage';
 import { HeroSlider } from '../components/category/HeroSlider';
 import { ArticleCard, CompactArticleCard, PopularArticleCard } from '../components/category/ArticleCards';
+import { useLanguage } from '../context/LanguageContext';
 
 export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string }) => {
+  const { t } = useLanguage();
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const ARTICLES_PER_PAGE = 12;
@@ -67,21 +70,22 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
     setCurrentPage(1);
   }, [categoryName]);
 
-  // Category descriptions
-  const categoryDescriptions: Record<string, string> = {
-    'Nuus': 'Die jongste plaaslike en internasionale nuus.',
-    'Skole': 'Opvoeding, skoolgebeure en prestasies van ons leerlinge.',
-    'Sport': 'Al die aksie op en af van die veld.',
-    'Sake': 'Alle verwikkelings op die sakefront wat vir jou saak maak.',
-    'Leefstyl': 'Kuns, kultuur, kos en alles wat die lewe lekker maak.',
-    'Dink': 'Ontledings van die sake van die dag, met \'n persoonlike aanslag',
-    'NetNuus': 'Tegnologie, digitale tendense en aanlyn nuus.',
-    'Skole rugby': 'Skolerugby wedstryde, uitslae en nuus van plaaslike skole.',
-    'Kompetisies': 'Kompetisies, pryse en wenners — neem deel en wen!',
+  // Helper function to get category description translation key
+  const getCategoryDescriptionKey = (category: string): string => {
+    const categorySlug = category.toLowerCase().replace(/\s+/g, '-');
+    return `category.description.${categorySlug}`;
   };
 
-  // Capitalize the category name for breadcrumbs
-  const capitalizedCategory = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+  // Get category description with fallback
+  const getCategoryDescription = (): string => {
+    const key = getCategoryDescriptionKey(categoryName);
+    const translated = t(key);
+    // If translation key not found, use fallback
+    if (translated === key) {
+      return t('category.description.fallback').replace('{category}', categoryName.toLowerCase());
+    }
+    return translated;
+  };
   
   // Check if this is a premium section
   const isPremium = categoryName === 'Sake' || categoryName === 'Dink';
@@ -91,7 +95,7 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
     const categorySlug = getCategorySlug(categoryName);
     injectCollectionPageSchema({
       name: categoryName,
-      description: categoryDescriptions[categoryName] || `Lees die jongste ${categoryName.toLowerCase()} nuus en artikels op Die Papier.`,
+      description: getCategoryDescription(),
       url: `https://diepapier.co.za/${categorySlug}`,
       articles: categoryArticles.filter(a => a != null && a.id != null).map(article => ({
         id: article.id,
@@ -111,15 +115,15 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
     <div className="bg-gray-50 dark:bg-background min-h-screen w-full px-[0px] pt-[0px] pb-[60px]">
       <SEO 
         title={`${categoryName} Nuus`}
-        description={categoryDescriptions[categoryName] || `Lees die jongste ${categoryName.toLowerCase()} nuus en artikels op Die Papier.`}
-        keywords={`${categoryName.toLowerCase()}, nuus, afrikaans, die papier, suid-afrika`}
+        description={getCategoryDescription()}
+        keywords={`${categoryName.toLowerCase()}, nuus, afrikaans, nova news, suid-afrika`}
         canonical={canonicalUrl}
       />
       
       {/* Header Leaderboard Ad */}
       <LeaderboardAd section={categoryName.toLowerCase()} />
       
-      <PageContainer breadcrumbs={[{ label: capitalizedCategory }]}>
+      <PageContainer breadcrumbs={[{ label: categoryName }]}>
         {/* Category Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
           <div>
@@ -130,7 +134,7 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
               {categoryName}
             </h1>
             <p className="text-gray-600 dark:text-gray-400 text-lg mb-4">
-              {categoryDescriptions[categoryName] || `Die jongste ${categoryName.toLowerCase()} nuus en verhale.`}
+              {getCategoryDescription()}
             </p>
           </div>
         </div>
@@ -180,9 +184,9 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
                 <div className="mt-8 border-t border-gray-200 dark:border-border flex flex-col sm:flex-row items-center justify-between gap-4 px-[0px] py-[32px]">
                   {/* Page Info */}
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Bladsy <span className="font-bold">{currentPage}</span> van <span className="font-bold">{totalPages}</span>
+                    {t('category.page')} <span className="font-bold">{currentPage}</span> {t('category.of')} <span className="font-bold">{totalPages}</span>
                     <span className="mx-2">•</span>
-                    Totaal: <span className="font-bold">{restArticles.length}</span> artikels
+                    {t('category.total')} <span className="font-bold">{restArticles.length}</span> {t('category.articles')}
                   </p>
 
                   {/* Pagination Controls */}
@@ -198,7 +202,7 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
                       }`}
                     >
                       <ChevronLeft size={18} />
-                      <span className="hidden sm:inline">Vorige</span>
+                      <span className="hidden sm:inline">{t('category.previous')}</span>
                     </button>
 
                     {/* Page Numbers */}
@@ -248,7 +252,7 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
                           : 'bg-white dark:bg-card border-2 border-brand-red dark:border-primary text-brand-red dark:text-primary hover:bg-brand-red hover:text-white'
                       }`}
                     >
-                      <span className="hidden sm:inline">Volgende</span>
+                      <span className="hidden sm:inline">{t('category.next')}</span>
                       <ChevronRight size={18} />
                     </button>
                   </div>
@@ -265,7 +269,7 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
                 className="text-xl font-normal text-brand-navy dark:text-foreground mb-4 pb-3 border-b-2 border-brand-red dark:border-primary font-heading"
                 style={{ fontVariationSettings: "var(--fvs-h3)", letterSpacing: 'var(--ls-h3)' }}
               >
-                Jongste in {categoryName}
+                {t('category.latestNews').replace('{category}', categoryName)}
               </h3>
               <div className="space-y-1">
                 {restArticles.slice(0, 4).map((article) => (
@@ -287,7 +291,7 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
                 style={{ fontVariationSettings: "var(--fvs-h3)", letterSpacing: 'var(--ls-h3)' }}
               >
                 <TrendingUp size={20} className="text-brand-red dark:text-primary" />
-                Gewild nou
+                {t('category.popularNow')}
               </h3>
               <div className="space-y-1">
                 {LATEST_NEWS.map((item) => (
@@ -308,16 +312,16 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
                 className="text-xl font-normal mb-3 font-heading"
                 style={{ fontVariationSettings: "var(--fvs-h3)", letterSpacing: 'var(--ls-h3)' }}
               >
-                Bly ingelig
+                {t('category.stayInformed')}
               </h3>
               <p className="text-sm text-gray-300 mb-4">
-                Ontvang die jongste nuus direk in jou inkassie.
+                {t('category.latestNewsInbox')}
               </p>
               <Link 
                 to="/nuusbrief-inteken"
                 className="block w-full bg-brand-red hover:bg-brand-red-hover text-white font-bold py-3 px-4 rounded-lg text-center transition-colors"
               >
-                Teken in op nuusbrief
+                {t('category.subscribeNewsletter')}
               </Link>
             </div>
 
@@ -333,9 +337,9 @@ export const CategoryPage = ({ categoryName = "Nuus" }: { categoryName?: string 
         {/* Empty State */}
         {categoryArticles.length === 0 && (
           <div className="text-center py-16 bg-white dark:bg-card rounded-lg border border-gray-200 dark:border-border">
-            <p className="text-gray-500 dark:text-gray-400 text-lg">Geen artikels beskikbaar vir hierdie kategorie nie.</p>
+            <p className="text-gray-500 dark:text-gray-400 text-lg">{t('category.noArticles')}</p>
             <Link to="/" className="inline-block mt-4 text-brand-red dark:text-text-link-red font-bold hover:underline">
-              Terug na tuisblad
+              {t('category.backHome')}
             </Link>
           </div>
         )}

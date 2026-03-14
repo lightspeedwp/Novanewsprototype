@@ -102,23 +102,25 @@ export const About = () => {
       <PageContainer breadcrumbs={[{ label: t('nav.about') }]} noPadding />
 
       {/* ─── Hero Section ─────────────────────────────────── */}
-      <section className="relative bg-brand-navy text-white overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#09082F] to-[#11104D] text-white overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={ABOUT_HERO.image}
             alt="Nova News printing press"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/90 via-brand-navy/70 to-brand-navy/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09082F]/95 via-[#09082F]/80 to-[#09082F]/60" />
         </div>
 
         <div className="relative z-10 alignwide px-[64px] py-[128px]">
-          <span className="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 uppercase tracking-widest rounded-sm mb-6">
-            {t('about.hero.label')}
-          </span>
+          <div className="flex items-center gap-2 mb-6">
+            <div className="w-1 h-6 bg-gradient-to-b from-[#D3000D] to-[#D70025] rounded-full"></div>
+            <span className="inline-block bg-gradient-to-r from-[#D3000D] to-[#D70025] text-white text-xs font-bold px-3 py-1 uppercase tracking-widest rounded-sm">
+              {t('about.hero.label')}
+            </span>
+          </div>
           <h1
-            className="text-4xl md:text-5xl lg:text-6xl font-normal font-heading mb-6 max-w-3xl drop-shadow-md"
-            style={{ fontVariationSettings: "var(--fvs-h1)", lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}
+            className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 max-w-3xl drop-shadow-md"
           >
             {t('about.hero.title')}
           </h1>
@@ -128,14 +130,14 @@ export const About = () => {
           <div className="flex flex-wrap gap-4">
             <Link
               to="/inteken"
-              className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold px-6 py-3 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D3000D] to-[#D70025] hover:shadow-lg hover:from-[#B80000] hover:to-[#C00020] text-white font-bold px-6 py-3 rounded-lg transition-all"
             >
               <Newspaper size={18} />
               {t('about.hero.subscribeButton')}
             </Link>
             <Link
               to="/kontak"
-              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-6 py-3 rounded-lg transition-colors backdrop-blur-sm border border-white/20"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-6 py-3 rounded-lg transition-colors backdrop-blur-sm border-2 border-white/30 hover:border-white/50"
             >
               <Mail size={18} />
               {t('about.hero.contactButton')}
@@ -506,7 +508,7 @@ export const About = () => {
       {/* ─── FAQ Section ──────────────────────────────────── */}
       <PageFAQSection
         items={ABOUT_FAQS}
-        description="Antwoorde op algemene vrae oor Die Papier, ons agtergrond en dienste."
+        description={t('about.faq.description')}
         variant="muted"
       />
 
@@ -516,18 +518,17 @@ export const About = () => {
           <h2
             className="text-3xl font-normal mb-4 font-heading"
             style={{ fontVariationSettings: "var(--fvs-h2)", lineHeight: 'var(--lh-h2)', letterSpacing: 'var(--ls-h2)' }}
-          >
-            Dankie dat u <em>Die Papier</em> besoek!
-          </h2>
+            dangerouslySetInnerHTML={{ __html: t('about.cta.title') }}
+          />
           <p className="text-lg text-gray-300 mb-8 max-w-xl mx-auto">
-            Indien u enige vrae het of met ons wil skakel, kontak ons gerus.
+            {t('about.cta.description')}
           </p>
           <Link
             to="/kontak"
             className="inline-flex items-center gap-3 bg-brand-red hover:bg-brand-red-hover text-white font-bold px-8 py-4 rounded-lg transition-[background-color,transform] hover:scale-105"
           >
             <Mail size={20} />
-            Kontak ons
+            {t('about.hero.contactButton')}
           </Link>
         </div>
       </section>

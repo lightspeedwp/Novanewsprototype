@@ -18,7 +18,7 @@
       in srgb,
       var(--custom-primary) 30%,
       transparent
-    ); /* #E82C27 at 30% opacity */
+    ); /* #D3000D at 30% opacity */
     color: var(--foreground); /* #E8E8ED */
   }
 
@@ -60,7 +60,7 @@
     color: var(--foreground); /* #E8E8ED */
   }
   .dark .prose a {
-    color: var(--custom-primary); /* #E82C27 */
+    color: var(--custom-primary); /* #D3000D */
   }
   .dark .prose h2,
   .dark .prose h3,

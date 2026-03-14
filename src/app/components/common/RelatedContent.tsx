@@ -1,9 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { Link } from './SafeLink';
 import { Clock, Calendar, BookOpen } from 'lucide-react';
 import { ImageWithFallback } from '@/app/components/figma/ImageWithFallback';
 import { ArticleLink } from './ArticleLink';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../ui/tabs';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface RelatedArticle {
   id: number;
@@ -48,11 +49,13 @@ export const RelatedContent = ({
   eEditions = [],
   className = '',
 }: RelatedContentProps) => {
+  const { t } = useLanguage();
+
   // Determine which tabs to show based on available content
   const tabs: { value: string; label: string; icon: React.ReactNode }[] = [];
-  if (articles.length > 0) tabs.push({ value: 'articles', label: 'Verwante Artikels', icon: <Clock size={14} /> });
-  if (events.length > 0) tabs.push({ value: 'events', label: 'Komende Gebeure', icon: <Calendar size={14} /> });
-  if (eEditions.length > 0) tabs.push({ value: 'editions', label: 'E-uitgawes', icon: <BookOpen size={14} /> });
+  if (articles.length > 0) tabs.push({ value: 'articles', label: t('related.tabs.articles'), icon: <Clock size={14} /> });
+  if (events.length > 0) tabs.push({ value: 'events', label: t('related.tabs.events'), icon: <Calendar size={14} /> });
+  if (eEditions.length > 0) tabs.push({ value: 'editions', label: t('related.tabs.editions'), icon: <BookOpen size={14} /> });
 
   if (tabs.length === 0) return null;
 
@@ -68,7 +71,7 @@ export const RelatedContent = ({
               letterSpacing: 'var(--ls-h2)',
               fontSize: 'var(--text-h2)',
             }}
-          >Meer inhoud</h2>
+          >{t('related.title')}</h2>
           <TabsList className="bg-gray-100 dark:bg-muted h-10 gap-0 rounded-lg">
             {tabs.map((tab) => (
               <TabsTrigger
@@ -111,7 +114,7 @@ export const RelatedContent = ({
                     <div className="flex items-center gap-2 text-xs text-gray-400">
                       <span>{article.date}</span>
                       <span>&middot;</span>
-                      <span>{article.readTime} lees</span>
+                      <span>{article.readTime} {t('related.readTime')}</span>
                     </div>
                   </div>
                 </ArticleLink>

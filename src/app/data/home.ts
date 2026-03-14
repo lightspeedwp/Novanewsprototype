@@ -13,8 +13,8 @@ export interface ArchiveMonth {
 }
 
 export const HOME_SEO = {
-  description: "Die Papier - Jou betroubare bron vir die jongste Afrikaanse nuus oor plaaslike en nasionale gebeure, sport, sake, lewenstyl, opinie en meer.",
-  keywords: "nuus, afrikaans, suid-afrika, sport, sake, lewenstyl, opinie, netnuus, skole, e-uitgawes, die papier"
+  description: "Nova News - Jou betroubare bron vir die jongste Afrikaanse nuus oor plaaslike en nasionale gebeure, sport, sake, lewenstyl, opinie en meer.",
+  keywords: "nuus, afrikaans, suid-afrika, sport, sake, lewenstyl, opinie, netnuus, skole, e-uitgawes, nova news"
 };
 
 export const getHomeContent = (t: (k: string) => string) => ({

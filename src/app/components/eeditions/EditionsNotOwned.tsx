@@ -37,7 +37,7 @@ export const EditionsNotOwned = ({ ownedIds }: { ownedIds: string[] }) => {
             <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 flex flex-col">
               <div className="bg-brand-navy p-2 text-center">
                 <h3 className="text-white font-normal text-[10px] md:text-xs font-heading tracking-widest">
-                  DIE PAPIER
+                  NOVA NEWS
                 </h3>
               </div>
               <div className="flex-1 overflow-hidden relative">

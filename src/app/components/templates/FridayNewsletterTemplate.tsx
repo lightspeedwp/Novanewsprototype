@@ -162,13 +162,13 @@ export default function FridayNewsletterTemplate() {
             <Logo className="h-8 w-auto" />
          </div>
          <div className="flex justify-center gap-4 mb-6">
-            <a href="https://facebook.com/diepapier" className="text-gray-400 hover:text-brand-navy-light transition-colors">
+            <a href="https://facebook.com/novanews" className="text-gray-400 hover:text-brand-navy-light transition-colors">
               <Facebook size={20} />
             </a>
-            <a href="https://instagram.com/diepapier" className="text-gray-400 hover:text-brand-navy-light transition-colors">
+            <a href="https://instagram.com/novanews" className="text-gray-400 hover:text-brand-navy-light transition-colors">
               <Instagram size={20} />
             </a>
-            <a href="https://twitter.com/diepapier" className="text-gray-400 hover:text-brand-navy-light transition-colors">
+            <a href="https://twitter.com/novanews" className="text-gray-400 hover:text-brand-navy-light transition-colors">
               <Twitter size={20} />
             </a>
          </div>

@@ -108,9 +108,9 @@ export const TrafficPage = () => {
   return (
     <div className="bg-gray-50 dark:bg-background min-h-screen">
       <SEO
-        title="Verkeer | Die Papier"
+        title="Verkeer | Nova News"
         description="Lewendige verkeersinligting, padongelukke, padwerk en vertragings regoor Suid-Afrika."
-        keywords="verkeer, padtoestande, ongelukke, padwerk, suid-afrika"
+        keywords="verkeer, traffic, padongelukke, padwerk, n1, n2, n3, suid afrika"
       />
 
       <PageContainer breadcrumbs={[{ label: 'Verkeer' }]}>

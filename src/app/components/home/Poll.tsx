@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
+import { CheckCircle2 } from 'lucide-react';
+import { Button } from '../ui/button';
 
 interface PollOption {
   id: string;
@@ -38,16 +40,18 @@ export const Poll: React.FC<PollProps> = ({ question, options, labels }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-custom-base-2 rounded-lg border border-gray-200 dark:border-custom-base-3 overflow-hidden">
+    <div className="bg-white dark:bg-custom-base-2 border border-gray-200 dark:border-custom-base-3 overflow-hidden shadow-sm dark:shadow-[var(--shadow-dark-200)] hover:shadow-md dark:hover:shadow-[var(--shadow-dark-300)] transition-shadow">
       <div className="p-5">
-        {/* Title */}
-        {/* V2: widget label → Inter SemiBold uppercase, H6 token scale */}
-        <h3 className="font-inter font-semibold text-brand-red uppercase mb-4 is-style-section-title">
-          {labels.title}
-        </h3>
+        {/* Title with Nova accent */}
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-1 h-5 bg-gradient-to-b from-[#D3000D] to-[#D70025]"></div>
+          <h3 className="font-heading font-bold text-[#D3000D] dark:text-[#D70025] uppercase tracking-wide text-sm">
+            {labels.title}
+          </h3>
+        </div>
         
         {/* Question */}
-        <p className="text-base font-normal text-custom-contrast dark:text-custom-contrast mb-4 font-inter leading-normal">
+        <p className="text-base font-medium text-[#09082F] dark:text-white mb-4 font-inter leading-normal">
           {question}
         </p>
         
@@ -56,8 +60,10 @@ export const Poll: React.FC<PollProps> = ({ question, options, labels }) => {
           {options.map((option) => (
             <label
               key={option.id}
-              className={`flex items-start gap-2 cursor-pointer group ${
-                hasVoted ? 'opacity-60 cursor-not-allowed' : ''
+              className={`flex items-start gap-3 cursor-pointer p-3 transition-all duration-200 ${
+                hasVoted 
+                  ? 'bg-gray-50 dark:bg-card cursor-default'
+                  : 'hover:bg-red-50 dark:hover:bg-primary/5'
               }`}
             >
               <div className="flex items-center pt-0.5">
@@ -68,28 +74,31 @@ export const Poll: React.FC<PollProps> = ({ question, options, labels }) => {
                   checked={selectedOption === option.id}
                   onChange={(e) => !hasVoted && setSelectedOption(e.target.value)}
                   disabled={hasVoted}
-                  className="w-5 h-5 text-brand-red border-gray-400 dark:border-gray-600 focus:ring-brand-red focus:ring-2"
+                  className="w-5 h-5 text-[#D3000D] border-gray-300 dark:border-gray-600 focus:ring-[#D3000D] focus:ring-2"
                 />
               </div>
-              <span className="flex-1 text-base text-custom-contrast dark:text-custom-contrast font-inter leading-normal group-hover:text-brand-red transition-colors">
+              <span className="flex-1 text-sm text-gray-700 dark:text-gray-300 font-inter leading-normal">
                 {option.text}
               </span>
+              {selectedOption === option.id && !hasVoted && (
+                <CheckCircle2 size={18} className="text-[#D3000D] dark:text-[#D70025] flex-shrink-0" />
+              )}
             </label>
           ))}
         </div>
         
-        {/* Vote Button */}
-        <button
+        {/* Vote Button - NovaNews branded */}
+        <Button
           onClick={handleVote}
           disabled={hasVoted}
-          className={`w-full py-2 px-6 rounded font-medium text-base text-white font-inter transition-colors ${
+          className={`w-full py-2.5 px-6 font-bold text-sm text-white font-heading uppercase tracking-wide transition-all duration-200 ${
             hasVoted
               ? 'bg-gray-400 dark:bg-gray-600 cursor-not-allowed'
-              : 'bg-custom-contrast dark:bg-custom-base-3 hover:bg-black dark:hover:bg-input'
+              : 'bg-gradient-to-r from-[#D3000D] to-[#D70025] hover:shadow-lg hover:from-[#B80000] hover:to-[#C00020]'
           }`}
         >
           {hasVoted ? labels.votedButton : labels.voteButton}
-        </button>
+        </Button>
       </div>
     </div>
   );

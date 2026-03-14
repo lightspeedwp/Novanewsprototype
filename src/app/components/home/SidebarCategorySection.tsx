@@ -1,6 +1,6 @@
 import { NewsCard } from './NewsCard';
 import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { Article } from '../../types';
 
 interface SidebarCategorySectionProps {
@@ -12,7 +12,7 @@ interface SidebarCategorySectionProps {
 
 export const SidebarCategorySection = ({ title, link, articles, adSize = 'half-page' }: SidebarCategorySectionProps) => {
   return (
-    <section className="p-6 bg-white dark:bg-custom-base rounded-lg shadow-sm dark:shadow-[var(--shadow-dark-200)]">
+    <section className="p-6 bg-white dark:bg-custom-base shadow-sm dark:shadow-[var(--shadow-dark-200)]">
       <div className="alignwide">
         {/* Section Header - Newspaper style */}
         <div className="flex justify-between items-center mb-4 pb-2 border-b-2 border-brand-navy dark:border-brand-navy-light">

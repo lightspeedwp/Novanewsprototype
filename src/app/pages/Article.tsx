@@ -21,6 +21,7 @@ import { RelatedArticlesSection } from '../components/article/RelatedArticlesSec
 import { SponsorArticlesSection } from '../components/article/SponsorArticlesSection';
 import { SidebarRelatedArticles } from '../components/article/SidebarRelatedArticles';
 import { SidebarNewsletter } from '../components/article/SidebarNewsletter';
+import { ReadingProgress, ScrollToTop } from '../components/common/ReadingProgress';
 
 export const ArticlePage = () => {
   const { slug } = useParams();
@@ -101,14 +102,20 @@ export const ArticlePage = () => {
 
   return (
     <div className="bg-gray-50 dark:bg-background min-h-screen">
+      {/* Reading Progress Bar */}
+      <ReadingProgress />
+      
+      {/* Scroll to Top Button */}
+      <ScrollToTop />
+      
       <SEO 
         title={articleData.title}
         description={articleData.excerpt}
-        image={articleData.imageUrl}
         author={articleData.author}
+        image={articleData.image}
         type="article"
         publishedTime={articleData.date}
-        canonical={`https://diepapier.co.za/artikel/${slug}`}
+        canonical={`https://novanews.co.za/artikel/${slug}`}
       />
       
       {/* Header Leaderboard Ad */}

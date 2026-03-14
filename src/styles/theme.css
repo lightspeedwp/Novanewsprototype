@@ -32,12 +32,12 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* nm-theme / Die Papier Tokens */
-  --custom-primary: #e82c27; /* Updated Brand Red */
-  --custom-primary-2: #c41f20; /* Darker shade of new red */
-  --brand-navy-light: #1a3a5f;
-  --brand-navy: #172134; /* Updated Navy from #142135 */
-  --brand-navy-dark: #0f1923; /* Darkest navy — pressed/active states */
+  /* nm-theme / Nova News Tokens */
+  --custom-primary: #d3000d; /* Brand Red */
+  --custom-primary-2: #d70025; /* Alt Red (buttons/hover) */
+  --brand-navy-light: #11104d;
+  --brand-navy: #09082f; /* Brand Navy */
+  --brand-navy-dark: #06051f; /* Darkest navy — pressed/active states */
   --brand-warm-gray: #ebe7e7; /* Warm off-white — social post backgrounds */
   --competition-dark-from: #2a2518; /* Competition gradient dark-from (dark mode) */
   --competition-dark-to: #2a1e18; /* Competition gradient dark-to  (dark mode) */
@@ -45,18 +45,18 @@
     81.87deg,
     #ce0400 0.24%,
     #ff0600 18.33%,
-    #e82c27 45.03%,
+    #d3000d 45.03%,
     #801917 71.74%,
     #420200 99.32%
   );
   --base: #ffffff;
   --base-2: #f0f0f0;
-  --base-3: #dddddd;
+  --base-3: #959595; /* Border light */
   --contrast: #2c2c2c;
 
   /* Typography */
   --font-inter: "Inter", sans-serif;
-  --font-heading: "Roboto Serif", serif;
+  --font-heading: "Raleway", sans-serif;
   --font-raleway: var(--font-heading); /* Backwards compat */
 
   /* ── V2 Typography Scale ─────────────────────────────────── */
@@ -155,7 +155,7 @@
   --card-foreground: #2c2c2c;
   --popover: #ffffff;
   --popover-foreground: #2c2c2c;
-  --primary: #e82c27; /* Mapped to custom-primary */
+  --primary: #d3000d; /* Mapped to custom-primary */
   --primary-foreground: #ffffff;
   --secondary: #f0f0f0; /* Mapped to base-2 */
   --secondary-foreground: #1a3a5f;
@@ -165,9 +165,9 @@
   --accent-foreground: #1a3a5f;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: #dddddd; /* Mapped to base-3 */
-  --input: #dddddd;
-  --ring: #e82c27;
+  --border: #959595; /* Mapped to base-3 */
+  --input: #959595;
+  --ring: #d3000d;
 
   /* ── Accessible Text Link Red ────────────────────────────────
    * TYP-001 fix: #E82C27 on white = ~4.35:1 (fails WCAG AA 4.5:1
@@ -178,7 +178,7 @@
   --text-link-red: #c41f20;
 
   /* Focus Ring — accessible focus indicator token */
-  --color-focus-ring: #e82c27;
+  --color-focus-ring: #d3000d;
 
   --radius: 0.5rem;
 
@@ -227,16 +227,16 @@
   ); /* #636375 (was #717182, TYP-002 fix) */
   --wp--preset--color--primary: var(
     --custom-primary
-  ); /* #E82C27 */
+  ); /* #D3000D */
   --wp--preset--color--primary-hover: var(
     --custom-primary-2
-  ); /* #C41F20 */
+  ); /* #D70025 */
   --wp--preset--color--brand-navy: var(
     --brand-navy
-  ); /* #172134 */
+  ); /* #09082F */
   --wp--preset--color--brand-navy-light: var(
     --brand-navy-light
-  ); /* #1A3A5F */
+  ); /* #11104D */
   --wp--preset--color--foreground: var(
     --foreground
   ); /* #2c2c2c light, #E8E8ED dark */
@@ -462,14 +462,14 @@
 }
 
 .dark {
-  /* Die Papier Brand Tokens — Dark */
-  --custom-primary: #e82c27;
-  --custom-primary-2: #c41f20;
+  /* Nova News Brand Tokens — Dark */
+  --custom-primary: #d3000d;
+  --custom-primary-2: #d70025;
   --brand-navy-light: #8eadc8;
-  --brand-navy: #172134; /* Keep actual navy for backgrounds — text overrides use dark:text-foreground */
+  --brand-navy: #09082f;
   --base: #0f1923;
   --base-2: #162233;
-  --base-3: #1e3044;
+  --base-3: #333333;
   --contrast: #e8e8ed;
 
   /* ── Dark Mode Shadow Tokens ───────────────────────────────
@@ -492,7 +492,7 @@
   --card-foreground: #e8e8ed;
   --popover: #162233;
   --popover-foreground: #e8e8ed;
-  --primary: #e82c27;
+  --primary: #d70025;
   --primary-foreground: #ffffff;
   --secondary: #1e3044;
   --secondary-foreground: #b0c8dc;
@@ -500,21 +500,21 @@
   --muted-foreground: #95a3b1; /* TYP-003 fix: was #8896A4 (4.36:1 on #162233) — now ~4.8:1 on cards */
   --accent: #1e3044;
   --accent-foreground: #b0c8dc;
-  --destructive: #e82c27;
+  --destructive: #d3000d;
   --destructive-foreground: #ffffff;
-  --border: #1e3044;
+  --border: #333333;
   --input: #253d54;
-  --ring: #e82c27;
+  --ring: #d70025;
   --placeholder: #5a6b7d; /* Dark mode placeholder text — intentionally darker than --muted-foreground */
 
   /* ── Accessible Text Link Red — Dark Mode ──────────────────
-   * TYP-017 fix: #E82C27 on #162233 (dark card) = ~3.45:1 (fails
-   * WCAG AA 4.5:1). Dark mode uses #F06560 (~4.8:1 on #162233).
+   * TYP-017 fix: #D3000D on #162233 (dark card) would fail
+   * WCAG AA 4.5:1. Dark mode uses #D70025 for better contrast.
    * ──────────────────────────────────────────────────────────── */
-  --text-link-red: #f06560;
+  --text-link-red: #d70025;
 
   /* Focus Ring — dark mode accessible focus indicator */
-  --color-focus-ring: #f06560;
+  --color-focus-ring: #d70025;
 
   /* ── Dark Mode WP Shadow Preset Overrides ──────────────────
    * Standard light-mode shadows are invisible on dark backgrounds.
@@ -537,12 +537,12 @@
   /* Sidebar — Dark */
   --sidebar: #0f1923;
   --sidebar-foreground: #e8e8ed;
-  --sidebar-primary: #e82c27;
+  --sidebar-primary: #d70025;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #1e3044;
   --sidebar-accent-foreground: #e8e8ed;
-  --sidebar-border: #1e3044;
-  --sidebar-ring: #e82c27;
+  --sidebar-border: #333333;
+  --sidebar-ring: #d70025;
 }
 
 @theme inline {

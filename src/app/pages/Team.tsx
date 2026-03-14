@@ -7,8 +7,11 @@ import { PageFAQSection } from '../components/patterns/PageFAQSection';
 import { TEAM_FAQS } from '../data/pageFaqs';
 import { TEAM_MEMBERS, TEAM_PAGE_CONTENT } from '../data/team';
 import { SEO } from '../components/common/SEO';
+import { useLanguage } from '../context/LanguageContext';
 
 export const TeamPage = () => {
+  const { t } = useLanguage();
+  
   // Filter team members by department
   const editorialDisplay = TEAM_MEMBERS.filter(m => m.department === 'redaksioneel').sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
   const reportingDisplay = TEAM_MEMBERS.filter(m => m.department === 'verslaggewers').sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
@@ -16,30 +19,30 @@ export const TeamPage = () => {
   return (
     <div className="bg-white dark:bg-background min-h-screen pb-20">
       <SEO
-        title="Ontmoet ons span"
-        description="Die mense agter die stories wat saak maak in Suid-Afrika."
+        title={t('team.seoTitle')}
+        description={t('team.seoDescription')}
         image={TEAM_PAGE_CONTENT.hero.image}
       />
       <PageContainer
         breadcrumbs={[
-          { label: 'Oor ons', href: '/oor-ons' },
-          { label: 'Ons span' }
+          { label: t('team.breadcrumbAbout'), href: '/oor-ons' },
+          { label: t('team.breadcrumbTeam') }
         ]}
         noPadding
       />
       <ContentHero 
-        title={TEAM_PAGE_CONTENT.hero.title}
-        subtitle={TEAM_PAGE_CONTENT.hero.subtitle}
+        title={t('team.heroTitle')}
+        subtitle={t('team.heroSubtitle')}
         image={TEAM_PAGE_CONTENT.hero.image}
       />
 
       <PageContainer>
         <div className="max-w-4xl mx-auto text-center mb-16">
           <h2 className="text-3xl font-normal text-brand-navy dark:text-foreground mb-6 font-heading" style={{ fontVariationSettings: "var(--fvs-h2)", lineHeight: 'var(--lh-h2)', letterSpacing: 'var(--ls-h2)', fontSize: 'var(--text-h2)' }}>
-            {TEAM_PAGE_CONTENT.sections.editorial.title}
+            {t('team.editorialTitle')}
           </h2>
           <p className="text-gray-600 dark:text-gray-400 mb-10 text-lg">
-            {TEAM_PAGE_CONTENT.sections.editorial.description}
+            {t('team.editorialDescription')}
           </p>
           <TeamGrid members={editorialDisplay} columns={3} />
         </div>
@@ -48,19 +51,19 @@ export const TeamPage = () => {
 
         <div className="max-w-4xl mx-auto text-center mb-16">
           <h2 className="text-3xl font-normal text-brand-navy dark:text-foreground mb-6 font-heading" style={{ fontVariationSettings: "var(--fvs-h2)", lineHeight: 'var(--lh-h2)', letterSpacing: 'var(--ls-h2)', fontSize: 'var(--text-h2)' }}>
-            {TEAM_PAGE_CONTENT.sections.reporters.title}
+            {t('team.reportersTitle')}
           </h2>
           <p className="text-gray-600 dark:text-gray-400 mb-10 text-lg">
-            {TEAM_PAGE_CONTENT.sections.reporters.description}
+            {t('team.reportersDescription')}
           </p>
           <TeamGrid members={reportingDisplay} columns={3} />
         </div>
 
         <div className="mt-20">
           <CallToAction 
-            title={TEAM_PAGE_CONTENT.cta.title}
-            description={TEAM_PAGE_CONTENT.cta.description}
-            buttonText={TEAM_PAGE_CONTENT.cta.buttonText}
+            title={t('team.ctaTitle')}
+            description={t('team.ctaDescription')}
+            buttonText={t('team.ctaButton')}
             buttonLink={TEAM_PAGE_CONTENT.cta.buttonLink}
             theme="dark"
           />
@@ -71,7 +74,7 @@ export const TeamPage = () => {
       {/* FAQ Section */}
       <PageFAQSection
         items={TEAM_FAQS}
-        description="Vrae oor ons span, vryskutwerk en redaksionele onafhanklikheid."
+        description={t('team.faqDescription')}
       />
     </div>
   );

@@ -284,12 +284,12 @@ export const FOUNDATIONS_FAQS: PageFAQItem[] = [
   {
     id: 'found-2',
     question: 'Watter lettertipes gebruik <em>Nova News</em>?',
-    answer: '<em>Nova News</em> gebruik twee hooflettertipes: Roboto Serif vir opskrifte en merknaam-elemente, en Inter vir liggaamsteks en UI-elemente. Beide lettertipes word via Google Fonts gelaai.'
+    answer: '<em>Nova News</em> gebruik twee hooflettertipes: Raleway vir opskrifte (H1-H4) en merknaam-elemente, en Inter vir liggaamsteks en UI-elemente. Beide lettertipes word via Google Fonts gelaai.'
   },
   {
     id: 'found-3',
     question: 'Wat is die handelsmerkkleure?',
-    answer: 'Die primêre handelsmerkkleure is Navy (#172134) vir hoofopskrifte en die hoofkop, en Rooi (#E82C27) vir aksent-elemente, knoppies en interaktiewe hoogtepunte.'
+    answer: 'Die primêre handelsmerkkleure is Navy (#09082F) vir hoofopskrifte en die hoofkop, en Rooi (#D3000D) vir aksent-elemente, knoppies en interaktiewe hoogtepunte.'
   }
 ];
 

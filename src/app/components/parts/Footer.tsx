@@ -238,6 +238,9 @@ export const Footer = () => {
           </div>
         </div>
       </div>
+      
+      {/* NovaNews Accent Stripe - Bottom */}
+      <div className="h-1 bg-gradient-to-r from-[#D3000D] via-[#D70025] to-[#D3000D]"></div>
     </footer>
   );
 };

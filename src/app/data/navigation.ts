@@ -34,13 +34,13 @@ export const CATEGORY_NAVIGATION = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://www.facebook.com/diepapier.za/about/", icon: "Facebook" },
-  { label: "Instagram", href: "https://instagram.com/die.papier", icon: "Instagram" },
-  { label: "X", href: "https://x.com/die_papier", icon: "XSocial" },
-  { label: "YouTube", href: "https://www.youtube.com/@diepapier", icon: "Youtube" },
-  { label: "LinkedIn", href: "https://linkedin.com/company/diepapier/", icon: "Linkedin" },
-  { label: "TikTok", href: "https://www.tiktok.com/@diepapier", icon: "TikTok" },
-  { label: "Email", href: "mailto:lesers@diepapier.co.za", icon: "Mail" },
+  { label: "Facebook", href: "https://www.facebook.com/novanews", icon: "Facebook" },
+  { label: "Instagram", href: "https://instagram.com/novanews", icon: "Instagram" },
+  { label: "X", href: "https://x.com/novanews", icon: "XSocial" },
+  { label: "YouTube", href: "https://www.youtube.com/@novanews", icon: "Youtube" },
+  { label: "LinkedIn", href: "https://linkedin.com/company/novanews", icon: "Linkedin" },
+  { label: "TikTok", href: "https://www.tiktok.com/@novanews", icon: "TikTok" },
+  { label: "Email", href: "mailto:lesers@novanews.co.za", icon: "Mail" },
 ];
 
 // Maintain compatibility if other components import MAIN_NAVIGATION
@@ -113,7 +113,6 @@ export const getFooterLinkColumns = (t: (k: string) => string) => [
       { label: t('nav.think'), href: "/dink" },
       { label: t('nav.schools'), href: "/skole" },
       { label: t('nav.schoolRugby'), href: "/skolerugby" },
-      { label: t('nav.competitions'), href: "/kompetisies" },
     ],
   },
   {
@@ -123,6 +122,7 @@ export const getFooterLinkColumns = (t: (k: string) => string) => [
       { label: t('nav.events'), href: "/gebeure" },
       { label: t('nav.multimedia'), href: "/multimedia" },
       { label: t('nav.obituaries'), href: "/doodsberrigte" },
+      { label: t('nav.competitions'), href: "/kompetisies" },
       { label: t('nav.newsletterArchive'), href: "/nuusbrief-argief" },
       { label: t('nav.submit'), href: "/stuur-in" },
     ],
@@ -132,10 +132,10 @@ export const getFooterLinkColumns = (t: (k: string) => string) => [
     links: [
       { label: t('footer.weather'), href: "/weer" },
       { label: t('footer.traffic'), href: "/verkeer" },
-      { label: t('footer.subscribe'), href: "/inteken" },
       { label: t('nav.newsletter'), href: "/nuusbrief-inteken" },
       { label: t('header.account'), href: "/my-rekening" },
       { label: t('footer.register'), href: "/registreer" },
+      { label: t('nav.faq'), href: "/vrae" },
     ],
   },
   {
@@ -145,8 +145,18 @@ export const getFooterLinkColumns = (t: (k: string) => string) => [
       { label: t('nav.ourTeam'), href: "/oor-ons/redaksie" },
       { label: t('nav.contact'), href: "/kontak" },
       { label: t('nav.advertise'), href: "/adverteer" },
-      { label: t('nav.faq'), href: "/vrae" },
-      { label: t('nav.tableOfContents'), href: "/inhoudsopgawe" },
+      { label: t('nav.policy'), href: "/beleid" },
+    ],
+  },
+  {
+    title: t('footer.legal'),
+    links: [
+      { label: t('footer.privacyPolicy'), href: "/beleid/privaatheidsbeleid" },
+      { label: t('footer.termsAndConditions'), href: "/beleid/terme-en-voorwaardes" },
+      { label: t('footer.cookiePolicy'), href: "/beleid/koekiebeleid" },
+      { label: t('footer.aiPolicy'), href: "/beleid/ki-beleid" },
+      { label: t('footer.commentPolicy'), href: "/beleid/kommentaar-beleid" },
+      { label: t('footer.returnsPolicy'), href: "/beleid/terugkeringbeleid" },
     ],
   },
 ];
@@ -162,7 +172,6 @@ export const FOOTER_LINK_COLUMNS = [
       { label: "Dink", href: "/dink" },
       { label: "Skole", href: "/skole" },
       { label: "Skolerugby", href: "/skolerugby" },
-      { label: "Kompetisies", href: "/kompetisies" },
     ],
   },
   {
@@ -172,6 +181,7 @@ export const FOOTER_LINK_COLUMNS = [
       { label: "Gebeure", href: "/gebeure" },
       { label: "Multimedia", href: "/multimedia" },
       { label: "Doodsberrigte", href: "/doodsberrigte" },
+      { label: "Kompetisies", href: "/kompetisies" },
       { label: "Nuusbrief-argief", href: "/nuusbrief-argief" },
       { label: "Stuur nuus in", href: "/stuur-in" },
     ],
@@ -181,10 +191,10 @@ export const FOOTER_LINK_COLUMNS = [
     links: [
       { label: "Weer", href: "/weer" },
       { label: "Verkeer", href: "/verkeer" },
-      { label: "Inteken", href: "/inteken" },
       { label: "Nuusbrief", href: "/nuusbrief-inteken" },
       { label: "My rekening", href: "/my-rekening" },
       { label: "Registreer", href: "/registreer" },
+      { label: "Algemene vrae", href: "/vrae" },
     ],
   },
   {
@@ -194,24 +204,34 @@ export const FOOTER_LINK_COLUMNS = [
       { label: "Ons span", href: "/oor-ons/redaksie" },
       { label: "Kontak ons", href: "/kontak" },
       { label: "Adverteer", href: "/adverteer" },
-      { label: "Algemene vrae", href: "/vrae" },
-      { label: "Inhoudsopgawe", href: "/inhoudsopgawe" },
+      { label: "Beleid", href: "/beleid" },
+    ],
+  },
+  {
+    title: "Regte",
+    links: [
+      { label: "Privaatheidsbeleid", href: "/beleid/privaatheidsbeleid" },
+      { label: "Terme en voorwaardes", href: "/beleid/terme-en-voorwaardes" },
+      { label: "Koekiebeleid", href: "/beleid/koekiebeleid" },
+      { label: "KI (AI)-beleid", href: "/beleid/ki-beleid" },
+      { label: "Kommentaarbeleid", href: "/beleid/kommentaar-beleid" },
+      { label: "Terugsendingsbeleid", href: "/beleid/terugsendingsbeleid" },
     ],
   },
 ];
 
 export const getFooterLegalLinks = (t: (k: string) => string) => [
-  { label: t('nav.tableOfContents'), href: "/inhoudsopgawe" },
   { label: t('nav.policy'), href: "/beleid" },
   { label: t('footer.privacyPolicy'), href: "/beleid/privaatheidsbeleid" },
   { label: t('footer.termsAndConditions'), href: "/beleid/terme-en-voorwaardes" },
+  { label: t('nav.tableOfContents'), href: "/inhoudsopgawe" },
 ];
 
 export const FOOTER_LEGAL_LINKS = [
-  { label: "Inhoudsopgawe", href: "/inhoudsopgawe" },
   { label: "Beleid", href: "/beleid" },
   { label: "Privaatheidsbeleid", href: "/beleid/privaatheidsbeleid" },
   { label: "Terme en voorwaardes", href: "/beleid/terme-en-voorwaardes" },
+  { label: "Inhoudsopgawe", href: "/inhoudsopgawe" },
 ];
 
 export const getFooterContent = (t: (k: string) => string) => ({
@@ -274,12 +294,12 @@ export const FOOTER_CONTENT = {
 
 export const getFooterNavigation = (t: (k: string) => string) => ({
   social: {
-    facebook: "https://www.facebook.com/diepapier.za/about/",
-    x: "https://x.com/die_papier",
-    instagram: "https://instagram.com/die.papier",
-    youtube: "https://www.youtube.com/@diepapier",
-    linkedin: "https://linkedin.com/company/diepapier/",
-    tiktok: "https://www.tiktok.com/@diepapier",
+    facebook: "https://www.facebook.com/novanews",
+    x: "https://x.com/novanews",
+    instagram: "https://instagram.com/novanews",
+    youtube: "https://www.youtube.com/@novanews",
+    linkedin: "https://linkedin.com/company/novanews",
+    tiktok: "https://www.tiktok.com/@novanews",
     email: "mailto:lesers@novanews.co.za"
   },
   copyright: `© ${new Date().getFullYear()} Nova News. ${t('footer.copyright')}`
@@ -287,13 +307,13 @@ export const getFooterNavigation = (t: (k: string) => string) => ({
 
 export const FOOTER_NAVIGATION = {
   social: {
-    facebook: "https://www.facebook.com/diepapier.za/about/",
-    x: "https://x.com/die_papier",
-    instagram: "https://instagram.com/die.papier",
-    youtube: "https://www.youtube.com/@diepapier",
-    linkedin: "https://linkedin.com/company/diepapier/",
-    tiktok: "https://www.tiktok.com/@diepapier",
-    email: "mailto:lesers@diepapier.co.za"
+    facebook: "https://www.facebook.com/novanews",
+    x: "https://x.com/novanews",
+    instagram: "https://instagram.com/novanews",
+    youtube: "https://www.youtube.com/@novanews",
+    linkedin: "https://linkedin.com/company/novanews",
+    tiktok: "https://www.tiktok.com/@novanews",
+    email: "mailto:lesers@novanews.co.za"
   },
   copyright: `© ${new Date().getFullYear()} Nova News. Alle regte voorbehou.`
 };
@@ -347,6 +367,8 @@ export const getMobileSecondaryLinks = (t: (k: string) => string) => [
   { label: t('nav.contact'), href: "/kontak" },
   { label: t('nav.faq'), href: "/vrae" },
   { label: t('nav.submit'), href: "/stuur-in" },
+  { label: t('footer.weather'), href: "/weer" },
+  { label: t('footer.traffic'), href: "/verkeer" },
   { label: t('nav.newsletter'), href: "/nuusbrief-inteken" },
   { label: t('nav.policy'), href: "/beleid" },
   { label: t('nav.tableOfContents'), href: "/inhoudsopgawe" },
@@ -359,6 +381,8 @@ export const MOBILE_SECONDARY_LINKS = [
   { label: "Kontak", href: "/kontak" },
   { label: "Algemene vrae", href: "/vrae" },
   { label: "Stuur in", href: "/stuur-in" },
+  { label: "Weer", href: "/weer" },
+  { label: "Verkeer", href: "/verkeer" },
   { label: "Nuusbrief", href: "/nuusbrief-inteken" },
   { label: "Beleid", href: "/beleid" },
   { label: "Inhoudsopgawe", href: "/inhoudsopgawe" },

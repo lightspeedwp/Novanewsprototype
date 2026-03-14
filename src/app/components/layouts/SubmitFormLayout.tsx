@@ -18,6 +18,7 @@ import { PageContainer } from '../common/PageContainer';
 import { SEO } from '../common/SEO';
 import { ContentHero } from '../patterns/ContentHero';
 import { PageFAQSection } from '../patterns/PageFAQSection';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface BreadcrumbItem {
   label: string;
@@ -67,6 +68,7 @@ export function SubmitFormLayout({
 }: SubmitFormLayoutProps) {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useLanguage();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,12 +129,12 @@ export function SubmitFormLayout({
               {showNameEmail && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Naam & Van *</Label>
-                    <Input id="name" required placeholder="Jou volle naam" />
+                    <Label htmlFor="name">{t('submitForm.nameLabel')}</Label>
+                    <Input id="name" required placeholder={t('submitForm.namePlaceholder')} />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">E-posadres *</Label>
-                    <Input id="email" required type="email" placeholder="naam@voorbeeld.co.za" />
+                    <Label htmlFor="email">{t('submitForm.emailLabel')}</Label>
+                    <Input id="email" required type="email" placeholder={t('submitForm.emailPlaceholder')} />
                   </div>
                 </div>
               )}

@@ -40,9 +40,9 @@ export const WeatherPage = () => {
   return (
     <div className="bg-secondary dark:bg-background min-h-screen">
       <SEO
-        title="Weer | Die Papier"
+        title="Weer | Nova News"
         description="Die jongste weervoorspellings vir stede regoor Suid-Afrika."
-        keywords="weer, weervoorspelling, temperatuur, suid-afrika, kaapstad, bloemfontein"
+        keywords="weer, weervoorspelling, weer vandag, suid afrika weer"
       />
 
       <PageContainer breadcrumbs={[{ label: 'Weer' }]}>

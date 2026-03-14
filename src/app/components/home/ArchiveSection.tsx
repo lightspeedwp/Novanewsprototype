@@ -1,6 +1,6 @@
 import React from 'react';
 import { Archive, Clock } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { FEATURED_ARCHIVES } from '../../data/home';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -19,7 +19,7 @@ export const ArchiveSection = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-card rounded-lg p-8 shadow-lg dark:shadow-[var(--shadow-dark-300)] mb-6">
+        <div className="bg-white dark:bg-card p-8 shadow-lg dark:shadow-[var(--shadow-dark-300)] mb-6">
           <div className="flex items-start gap-6 flex-col md:flex-row">
             <div className="flex-shrink-0">
               <Clock size={64} className="text-teal-600" />
@@ -34,13 +34,13 @@ export const ArchiveSection = () => {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/soek"
-                  className="inline-block bg-brand-red text-white px-6 py-3 rounded font-bold hover:bg-brand-red-hover transition-colors"
+                  className="inline-block bg-brand-red text-white px-6 py-3 font-bold hover:bg-brand-red-hover transition-colors"
                 >
                   {t('home.archive.search')}
                 </Link>
                 <Link
                   to="/e-uitgawes"
-                  className="inline-block bg-brand-navy text-white px-6 py-3 rounded font-bold hover:bg-brand-navy-light dark:hover:bg-brand-navy-light transition-colors"
+                  className="inline-block bg-brand-navy text-white px-6 py-3 font-bold hover:bg-brand-navy-light dark:hover:bg-brand-navy-light transition-colors"
                 >
                   {t('home.archive.eEditions')}
                 </Link>
@@ -54,7 +54,7 @@ export const ArchiveSection = () => {
             <Link
               key={index}
               to="/e-uitgawes"
-              className="group bg-white dark:bg-card rounded-lg overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-xl transition-shadow"
+              className="group bg-white dark:bg-card overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-xl transition-shadow"
             >
               <div className="h-48 bg-gradient-to-br from-teal-100 dark:from-teal-950/40 to-teal-50 dark:to-teal-900/20 flex items-center justify-center">
                 <div className="text-center">

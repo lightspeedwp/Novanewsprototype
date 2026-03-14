@@ -1246,10 +1246,10 @@ export const WordPressMigration = () => {
               <h3 className="text-lg font-bold text-indigo-600 dark:text-indigo-400 mb-4">{locale === 'af' ? 'Kleur Palet' : 'Color Palette'}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
-                  { slug: 'primary', color: '#E82C27', name: 'Brand Red' },
-                  { slug: 'primary-hover', color: '#C41F20', name: 'Brand Red (Darker)' },
-                  { slug: 'brand-navy', color: '#172134', name: 'Brand Navy' },
-                  { slug: 'brand-navy-light', color: '#1A3A5F', name: 'Brand Navy Light' },
+                  { slug: 'primary', color: '#D3000D', name: 'Brand Red' },
+                  { slug: 'primary-hover', color: '#D70025', name: 'Brand Red (Hover)' },
+                  { slug: 'brand-navy', color: '#09082F', name: 'Brand Navy' },
+                  { slug: 'brand-navy-light', color: '#11104D', name: 'Brand Navy Light' },
                   { slug: 'base', color: '#FFFFFF', name: 'Base (White)' },
                   { slug: 'base-2', color: '#F0F0F0', name: 'Surface (Light Gray)' },
                   { slug: 'base-3', color: '#DDDDDD', name: 'Border (Gray)' },

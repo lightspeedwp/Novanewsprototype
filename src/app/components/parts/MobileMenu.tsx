@@ -30,6 +30,8 @@ import {
   Archive,
   Send,
   Truck,
+  Cloud,
+  Navigation,
 } from 'lucide-react';
 // Motion library removed — replaced with CSS animations in /src/styles/index.css (PERF-042)
 import { SOCIAL_LINKS, getMobileCategoryLinks, getMobileSecondaryLinks } from '../../data/navigation';
@@ -38,6 +40,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { Logo } from '../common/Logo';
 import { Newspaper } from '../icons/NewspaperIcon';
 import { ThemeToggle } from '../common/ThemeToggle';
+import { LanguageToggle } from '../common/LanguageToggle';
 
 // Icon map factories — evaluated lazily inside the component (not at module scope)
 // to avoid ReferenceErrors if the bundler reorders module evaluation.
@@ -67,6 +70,8 @@ function buildSecondaryIcons(): Record<string, React.ReactNode> {
     '/kontak': <Phone size={18} />,
     '/vrae': <CircleHelp size={18} />,
     '/stuur-in': <Send size={18} />,
+    '/weer': <Cloud size={18} />,
+    '/verkeer': <Navigation size={18} />,
     '/nuusbrief-inteken': <Mail size={18} />,
     '/beleid': <Shield size={18} />,
     '/inhoudsopgawe': <FileText size={18} />,
@@ -235,6 +240,9 @@ export const MobileMenu = () => {
                   <User size={22} />
                 </button>
 
+                {/* Language Toggle */}
+                <LanguageToggle />
+
                 {/* Theme Toggle */}
                 <ThemeToggle variant="icon" className="text-white/70 hover:text-yellow-300" />
 
@@ -309,34 +317,20 @@ export const MobileMenu = () => {
                   })}
                 </div>
 
-                {/* Subscribe CTA */}
-                <div className="dp-stagger-item px-5 pb-2" style={staggerDelay(staggerIdx++)}>
+                {/* E-Editions CTA - FREE */}
+                <div className="dp-stagger-item px-5 pb-4" style={staggerDelay(staggerIdx++)}>
                   <button
-                    onClick={() => handleNavigation('/inteken/e-uitgawe')}
-                    className="w-full flex items-center justify-between bg-brand-red hover:bg-brand-red-hover active:bg-brand-red-hover text-white rounded-xl px-5 py-4 transition-colors group"
+                    onClick={() => handleNavigation('/e-uitgawes')}
+                    className="w-full flex items-center justify-between bg-gradient-to-r from-brand-red to-brand-red-hover text-white rounded-xl px-5 py-4 transition-all group hover:shadow-lg"
                   >
                     <div className="flex items-center gap-3">
                       <BookOpen size={20} />
                       <div className="text-left">
-                        <p className="text-[15px] font-bold leading-tight">{t('mobile.eEditionCta')}</p>
-                        <p className="text-[12px] text-white/70 leading-tight mt-0.5" dangerouslySetInnerHTML={{ __html: t('mobile.eEditionDesc') }} />
-                      </div>
-                    </div>
-                    <ArrowRight size={18} className="text-white/60 group-hover:text-white group-hover:translate-x-0.5 transition-[color,transform]" />
-                  </button>
-                </div>
-
-                {/* Huisaflewering CTA */}
-                <div className="dp-stagger-item px-5 pb-4" style={staggerDelay(staggerIdx++)}>
-                  <button
-                    onClick={() => handleNavigation('/inteken/aflewering')}
-                    className="w-full flex items-center justify-between bg-brand-navy hover:bg-brand-navy-light dark:hover:bg-brand-navy-light active:bg-brand-navy-dark text-white rounded-xl px-5 py-4 transition-colors group border border-white/10"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Truck size={20} />
-                      <div className="text-left">
-                        <p className="text-[15px] font-bold leading-tight">Huisaflewering</p>
-                        <p className="text-[12px] text-white/70 leading-tight mt-0.5">Gedrukte koerant vanaf R140/m</p>
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <p className="text-[15px] font-bold leading-tight">{t('mobile.eEditionCta')}</p>
+                          <span className="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Gratis</span>
+                        </div>
+                        <p className="text-[12px] text-white/80 leading-tight">Geen intekening nodig nie</p>
                       </div>
                     </div>
                     <ArrowRight size={18} className="text-white/60 group-hover:text-white group-hover:translate-x-0.5 transition-[color,transform]" />

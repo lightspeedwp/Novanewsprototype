@@ -7,22 +7,24 @@ import { PageContainer } from '../components/common/PageContainer';
 import { PageFAQSection } from '../components/patterns/PageFAQSection';
 import { EVENTS_FAQS } from '../data/pageFaqs';
 import { LeaderboardAd, SidebarAds, InFeedAd, StickyMobileFooter } from '../components/ads';
+import { useLanguage } from '../context/LanguageContext';
 
 const ITEMS_PER_PAGE = 8;
 
 export const EventsPage = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('Alles');
+  const { t, language } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState<string>(t('events.allCategory'));
   const [currentPage, setCurrentPage] = useState(1);
 
   // Extract unique categories from events data
   const categories = useMemo(() => {
     const cats = [...new Set(EVENTS.map((e) => e.category))].sort();
-    return ['Alles', ...cats];
+    return [t('events.allCategory'), ...cats];
   }, []);
 
   // Filter events based on active category
   const filteredEvents = useMemo(() => {
-    if (activeCategory === 'Alles') return EVENTS;
+    if (activeCategory === t('events.allCategory')) return EVENTS;
     return EVENTS.filter((e) => e.category === activeCategory);
   }, [activeCategory]);
 
@@ -41,15 +43,15 @@ export const EventsPage = () => {
   return (
     <div className="bg-gray-50 dark:bg-background min-h-screen">
       <SEO
-        title="Gebeure | Die Papier"
-        description="Vind uit wat gebeur in jou omgewing. Feeste, sport, markte en samekomste."
-        keywords="gebeure, kalender, feeste, sport, bloemfontein, vrystaat, markte"
+        title={t('events.title')}
+        description={t('events.description')}
+        keywords="events, calendar, festivals, sports, markets"
       />
 
       {/* Leaderboard Ad */}
       <LeaderboardAd section="gebeure" />
 
-      <PageContainer breadcrumbs={[{ label: 'Gebeure' }]}>
+      <PageContainer breadcrumbs={[{ label: t('events.title') }]}>
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-gray-200 dark:border-border pb-6 gap-4">
           <div>
@@ -57,17 +59,17 @@ export const EventsPage = () => {
               className="text-4xl font-normal text-brand-navy dark:text-foreground font-heading mb-2"
               style={{ fontVariationSettings: "var(--fvs-h1)", lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}
             >
-              Gebeure
+              {t('events.title')}
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Bly op hoogte van wat in jou omgewing gebeur.
+              {t('events.description')}
             </p>
           </div>
           <Link
             to="/gebeure/dien-in"
             className="bg-[--brand-navy-light] text-white px-6 py-3 rounded font-bold hover:bg-brand-navy transition-colors flex items-center gap-2 whitespace-nowrap shadow-sm"
           >
-            <span>+</span> Voeg gebeurtenis by
+            <span>+</span> {t('events.addEvent')}
           </Link>
         </div>
 
@@ -76,13 +78,13 @@ export const EventsPage = () => {
           <div className="flex items-center gap-2 mb-3">
             <Filter size={14} className="text-gray-400" />
             <span className="text-xs text-gray-400 uppercase tracking-wider font-bold">
-              Filter op kategorie
+              {t('events.filterLabel')}
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => {
               const count =
-                category === 'Alles'
+                category === t('events.allCategory')
                   ? EVENTS.length
                   : EVENTS.filter((e) => e.category === category).length;
               return (
@@ -112,7 +114,7 @@ export const EventsPage = () => {
         </div>
 
         {/* Results count */}
-        {activeCategory !== 'Alles' && (
+        {activeCategory !== t('events.allCategory') && (
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             {filteredEvents.length} gebeurtenis{filteredEvents.length !== 1 ? 'se' : ''} in "{activeCategory}"
           </p>
@@ -180,7 +182,7 @@ export const EventsPage = () => {
                       {/* Action */}
                       <div className="p-6 md:px-8 flex items-center justify-center border-t md:border-t-0 md:border-l border-gray-100 dark:border-border bg-gray-50 dark:bg-background md:bg-white dark:md:bg-card w-full md:w-auto">
                         <button className="text-[--brand-navy-light] dark:text-brand-navy-light font-bold group-hover:text-primary dark:group-hover:text-primary group-hover:underline flex items-center gap-2 text-sm whitespace-nowrap">
-                          <Info size={16} /> Meer inligting
+                          <Info size={16} /> {t('events.moreInfo')}
                         </button>
                       </div>
                     </Link>
@@ -194,29 +196,29 @@ export const EventsPage = () => {
               <div className="text-center py-16 bg-white dark:bg-card rounded-lg border border-dashed border-gray-300 dark:border-border">
                 <Calendar className="mx-auto h-12 w-12 text-gray-300 dark:text-gray-600 mb-4" />
                 <h3 className="text-xl font-normal text-gray-900 dark:text-foreground mb-2 font-heading" style={{ fontVariationSettings: "var(--fvs-h3)", lineHeight: 'var(--lh-h3)', letterSpacing: 'var(--ls-h3)', fontSize: 'var(--text-h3)' }}>
-                  Geen gebeure gevind nie
+                  {t('events.noEventsTitle')}
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 mb-6">
-                  Daar is tans geen gebeure in die "{activeCategory}" kategorie nie.
+                  {t('events.noEventsDescription').replace('{category}', activeCategory)}
                 </p>
                 <button
-                  onClick={() => handleCategoryChange('Alles')}
+                  onClick={() => handleCategoryChange(t('events.allCategory'))}
                   className="text-text-link-red dark:text-text-link-red font-bold hover:underline"
                 >
-                  Wys alle gebeure
+                  {t('events.showAll')}
                 </button>
               </div>
             )}
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <nav className="flex items-center justify-center gap-2 mt-10 pb-20" aria-label="Paginasie">
+              <nav className="flex items-center justify-center gap-2 mt-10 pb-20" aria-label={t('events.pagination.label')}>
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
                   className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 bg-white dark:bg-card border border-gray-200 dark:border-border rounded-lg hover:bg-gray-50 dark:hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
-                  <ChevronLeft size={16} /> Vorige
+                  <ChevronLeft size={16} /> {t('events.pagination.previous')}
                 </button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                   <button
@@ -236,7 +238,7 @@ export const EventsPage = () => {
                   disabled={currentPage === totalPages}
                   className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 bg-white dark:bg-card border border-gray-200 dark:border-border rounded-lg hover:bg-gray-50 dark:hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
-                  Volgende <ChevronRight size={16} />
+                  {t('events.pagination.next')} <ChevronRight size={16} />
                 </button>
               </nav>
             )}
@@ -249,12 +251,12 @@ export const EventsPage = () => {
         </div>
 
         <div className="mt-12 text-center">
-          <p className="text-gray-500 dark:text-gray-400 mb-4">Het ons iets gemis?</p>
+          <p className="text-gray-500 dark:text-gray-400 mb-4">{t('events.missedSomething')}</p>
           <Link
             to="/kontak"
             className="text-text-link-red dark:text-text-link-red font-bold hover:underline"
           >
-            Laat weet ons
+            {t('events.letUsKnow')}
           </Link>
         </div>
       </PageContainer>
@@ -265,7 +267,7 @@ export const EventsPage = () => {
       {/* FAQ Section */}
       <PageFAQSection
         items={EVENTS_FAQS}
-        description="Vrae oor gebeure en hoe om jou eie gebeurtenis in te dien."
+        description={t('events.faq.description')}
         variant="muted"
       />
 

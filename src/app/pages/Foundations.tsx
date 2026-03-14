@@ -224,9 +224,8 @@ export const DesignFoundations = () => {
             </div>
           </div>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
-            Hierdie bladsy dokumenteer alle ontwerp-tokens vir <em>Die Papier</em>.
+            Hierdie bladsy dokumenteer alle ontwerp-tokens vir <em>Nova News</em>.
             Lig- en donkermodus-waardes word langs mekaar vertoon.
-            Alle waardes stem ooreen met <code className="bg-gray-100 dark:bg-muted px-1.5 py-0.5 rounded text-sm">theme.css</code>.
           </p>
 
           <div className="mt-6 bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 p-4 rounded-lg flex items-start gap-3">

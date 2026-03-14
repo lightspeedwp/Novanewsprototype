@@ -15,5 +15,6 @@ export const HEADER_UI = {
     viewCartButton: "Bekyk mandjie",
     checkoutButton: "Betaal nou"
   },
-  deliveryButton: "Huisaflewering"
+  freeEditionsButton: "Gratis E-Uitgawes",
+  account: "My Rekening"
 };

@@ -400,6 +400,9 @@ function SidebarGroupLabel({
 }: React.ComponentProps<"div"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "div";
 
+  // Filter out Figma-specific props that shouldn't be passed to DOM elements
+  const { _fgT, _fgt, _fgS, _fgs, _fgB, _fgb, ...cleanProps } = props as any;
+
   return (
     <Comp
       data-slot="sidebar-group-label"
@@ -409,7 +412,7 @@ function SidebarGroupLabel({
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className,
       )}
-      {...props}
+      {...cleanProps}
     />
   );
 }
@@ -420,6 +423,9 @@ function SidebarGroupAction({
   ...props
 }: React.ComponentProps<"button"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "button";
+
+  // Filter out Figma-specific props that shouldn't be passed to DOM elements
+  const { _fgT, _fgt, _fgS, _fgs, _fgB, _fgb, ...cleanProps } = props as any;
 
   return (
     <Comp
@@ -432,7 +438,7 @@ function SidebarGroupAction({
         "group-data-[collapsible=icon]:hidden",
         className,
       )}
-      {...props}
+      {...cleanProps}
     />
   );
 }
@@ -511,6 +517,9 @@ function SidebarMenuButton({
   const Comp = asChild ? Slot : "button";
   const { isMobile, state } = useSidebar();
 
+  // Filter out Figma-specific props that shouldn't be passed to DOM elements
+  const { _fgT, _fgt, _fgS, _fgs, _fgB, _fgb, ...cleanProps } = props as any;
+
   const button = (
     <Comp
       data-slot="sidebar-menu-button"
@@ -518,7 +527,7 @@ function SidebarMenuButton({
       data-size={size}
       data-active={isActive}
       className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
-      {...props}
+      {...cleanProps}
     />
   );
 
@@ -556,6 +565,9 @@ function SidebarMenuAction({
 }) {
   const Comp = asChild ? Slot : "button";
 
+  // Filter out Figma-specific props that shouldn't be passed to DOM elements
+  const { _fgT, _fgt, _fgS, _fgs, _fgB, _fgb, ...cleanProps } = props as any;
+
   return (
     <Comp
       data-slot="sidebar-menu-action"
@@ -572,7 +584,7 @@ function SidebarMenuAction({
           "peer-data-[active=true]/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0",
         className,
       )}
-      {...props}
+      {...cleanProps}
     />
   );
 }
@@ -679,6 +691,9 @@ function SidebarMenuSubButton({
 }) {
   const Comp = asChild ? Slot : "a";
 
+  // Filter out Figma-specific props that shouldn't be passed to DOM elements
+  const { _fgT, _fgt, _fgS, _fgs, _fgB, _fgb, ...cleanProps } = props as any;
+
   return (
     <Comp
       data-slot="sidebar-menu-sub-button"
@@ -693,7 +708,7 @@ function SidebarMenuSubButton({
         "group-data-[collapsible=icon]:hidden",
         className,
       )}
-      {...props}
+      {...cleanProps}
     />
   );
 }

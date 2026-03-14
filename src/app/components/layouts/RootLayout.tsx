@@ -40,24 +40,24 @@ const RootSuspenseFallback = () => (
  *
  * Provides:
  * - React ErrorBoundary (catches render errors)
- * - Cart, Theme, and DevLanguage context providers
+ * - Cart, Theme, Language, and DevLanguage context providers
  * - Scroll-to-top on navigation
  * - Outlet for child routes (MainLayout, CheckoutLayout, or bare pages)
  */
 export const RootLayout = () => (
   <ErrorBoundary>
-    <CartProvider>
-      <ThemeProvider>
+    <ThemeProvider>
+      <LanguageProvider>
         <DevLanguageProvider>
-          <LanguageProvider>
+          <CartProvider>
             <ScrollToTop />
             <Suspense fallback={<RootSuspenseFallback />}>
               <Outlet />
             </Suspense>
             <Toaster />
-          </LanguageProvider>
+          </CartProvider>
         </DevLanguageProvider>
-      </ThemeProvider>
-    </CartProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   </ErrorBoundary>
 );

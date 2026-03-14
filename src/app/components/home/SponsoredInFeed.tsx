@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { generateArticleSlug } from '../../utils/slugify';
@@ -29,7 +29,7 @@ export const SponsoredInFeed: React.FC = () => {
         {/* Section Header */}
         <div className="flex justify-between items-center mb-4 pb-2 border-b-2 border-gray-400 dark:border-gray-600">
           <h2 className="is-style-section-title text-gray-500 dark:text-gray-400 flex items-center gap-2">
-            <span className="inline-block w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full" />
+            <span className="inline-block w-2 h-2 bg-gray-400 dark:bg-gray-500" />
             Geborgde inhoud
           </h2>
         </div>
@@ -39,7 +39,7 @@ export const SponsoredInFeed: React.FC = () => {
           {displayArticles.map((article) => {
             const slug = generateArticleSlug(article.id, article.title);
             return (
-              <article key={article.id} className="group flex flex-col sm:flex-row gap-4 bg-gray-50 dark:bg-card border border-gray-200 dark:border-border rounded-lg overflow-hidden hover:shadow-md dark:hover:shadow-[var(--shadow-dark-200)] transition-shadow">
+              <article key={article.id} className="group flex flex-col sm:flex-row gap-4 bg-gray-50 dark:bg-card border border-gray-200 dark:border-border overflow-hidden hover:shadow-md dark:hover:shadow-[var(--shadow-dark-200)] transition-shadow">
                 {/* Image */}
                 <Link to={`/artikel/${slug}`} className="flex-shrink-0 w-full sm:w-[200px] h-[180px] sm:h-auto overflow-hidden">
                   <ImageWithFallback
@@ -54,11 +54,11 @@ export const SponsoredInFeed: React.FC = () => {
                 <div className="flex-1 min-w-0 p-4 sm:py-4 sm:pr-4 sm:pl-0 flex flex-col">
                   {/* Sponsor Badge */}
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="inline-block bg-gray-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">
+                    <span className="inline-block bg-gray-600 text-white text-[10px] font-bold px-2 py-0.5 uppercase">
                       Geborg
                     </span>
                     {article.sponsorLogo && (
-                      <div className="w-5 h-5 rounded overflow-hidden bg-white flex-shrink-0">
+                      <div className="w-5 h-5 overflow-hidden bg-white flex-shrink-0">
                         <ImageWithFallback
                           src={article.sponsorLogo}
                           alt={article.sponsorName || 'Borg'}

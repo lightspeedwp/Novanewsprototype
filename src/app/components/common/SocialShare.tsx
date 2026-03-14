@@ -1,112 +1,471 @@
-import React from 'react';
-import { Facebook, Linkedin, Mail, Link2, Share2 } from 'lucide-react';
-import { toast } from 'sonner';
-import { copyToClipboard } from '../../utils/clipboard';
+import React, { useState } from 'react';
+import {
+  Facebook,
+  Twitter,
+  Linkedin,
+  Mail,
+  Link2,
+  MessageCircle,
+  Send,
+  Share2,
+  Check,
+} from 'lucide-react';
 
 interface SocialShareProps {
-  url?: string;
+  url: string;
   title: string;
   description?: string;
-  variant?: 'horizontal' | 'vertical';
+  hashtags?: string[];
   className?: string;
 }
 
 /**
- * Social sharing buttons for articles, events, obituaries, multimedia, and e-editions.
- * Generates share links for Facebook, X/Twitter, LinkedIn, Email, and copy-to-clipboard.
+ * SocialShare - Social media sharing buttons with NovaNews branding
  */
 export const SocialShare = ({
   url,
   title,
   description,
-  variant = 'horizontal',
+  hashtags = [],
   className = '',
 }: SocialShareProps) => {
-  const shareUrl = url || (typeof window !== 'undefined' ? window.location.href : '');
-  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
-  const encodedDescription = encodeURIComponent(description || '');
+  const encodedDescription = description ? encodeURIComponent(description) : '';
+  const hashtagString = hashtags.map((tag) => `#${tag}`).join(' ');
 
-  const shareLinks = [
-    {
-      label: 'Facebook',
-      icon: <Facebook size={18} />,
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      color: 'hover:bg-[#1877F2] hover:text-white',
-    },
-    {
-      label: 'X',
-      icon: (
-        <svg width={16} height={16} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-      ),
-      href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-      color: 'hover:bg-black hover:text-white',
-    },
-    {
-      label: 'LinkedIn',
-      icon: <Linkedin size={18} />,
-      href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}&summary=${encodedDescription}`,
-      color: 'hover:bg-[#0A66C2] hover:text-white',
-    },
-    {
-      label: 'WhatsApp',
-      icon: (
-        <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-      ),
-      href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
-      color: 'hover:bg-[#25D366] hover:text-white',
-    },
-    {
-      label: 'E-pos',
-      icon: <Mail size={18} />,
-      href: `mailto:?subject=${encodedTitle}&body=${encodedDescription}%0A%0A${encodedUrl}`,
-      color: 'hover:bg-gray-700 hover:text-white',
-    },
-  ];
-
-  const handleCopyLink = () => {
-    copyToClipboard(shareUrl).then(() => {
-      toast.success('Skakel gekopieer!');
-    }).catch(() => {
-      toast.error('Kon nie skakel kopieer nie');
-    });
+  const shareLinks = {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}${
+      hashtagString ? `&hashtags=${hashtags.join(',')}` : ''
+    }`,
+    linkedin: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}&summary=${encodedDescription}`,
+    whatsapp: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+    telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
+    email: `mailto:?subject=${encodedTitle}&body=${encodedDescription}%0A%0A${encodedUrl}`,
   };
 
-  const isVertical = variant === 'vertical';
+  const handleShare = (platform: keyof typeof shareLinks) => {
+    window.open(shareLinks[platform], '_blank', 'width=600,height=400');
+  };
 
   return (
-    <div className={`${className}`}>
-      <div className="flex items-center gap-2 mb-3">
-        <Share2 size={16} className="text-gray-400 dark:text-gray-500" />
-        <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Deel hierdie artikel</span>
-      </div>
-      <div className={`flex ${isVertical ? 'flex-col' : 'flex-row flex-wrap'} gap-2`}>
-        {shareLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 dark:border-border text-gray-500 dark:text-gray-400 transition-colors ${link.color}`}
-            title={`Deel op ${link.label}`}
-            aria-label={`Deel op ${link.label}`}
-          >
-            {link.icon}
-          </a>
-        ))}
+    <div className={`flex items-center gap-2 ${className}`}>
+      <button
+        onClick={() => handleShare('facebook')}
+        className="p-2 bg-[#1877F2] text-white rounded-lg hover:bg-[#0C63D4] transition-colors"
+        title="Share on Facebook"
+      >
+        <Facebook size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('twitter')}
+        className="p-2 bg-[#1DA1F2] text-white rounded-lg hover:bg-[#0C85D0] transition-colors"
+        title="Share on Twitter"
+      >
+        <Twitter size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('linkedin')}
+        className="p-2 bg-[#0A66C2] text-white rounded-lg hover:bg-[#004182] transition-colors"
+        title="Share on LinkedIn"
+      >
+        <Linkedin size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('whatsapp')}
+        className="p-2 bg-[#25D366] text-white rounded-lg hover:bg-[#1DA851] transition-colors"
+        title="Share on WhatsApp"
+      >
+        <MessageCircle size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('telegram')}
+        className="p-2 bg-[#0088CC] text-white rounded-lg hover:bg-[#006699] transition-colors"
+        title="Share on Telegram"
+      >
+        <Send size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('email')}
+        className="p-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+        title="Share via Email"
+      >
+        <Mail size={18} />
+      </button>
+    </div>
+  );
+};
+
+/**
+ * CompactSocialShare - Minimal share buttons
+ */
+export const CompactSocialShare = ({
+  url,
+  title,
+}: {
+  url: string;
+  title: string;
+}) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  };
+
+  const handleShare = (platform: 'facebook' | 'twitter' | 'whatsapp') => {
+    const encodedUrl = encodeURIComponent(url);
+    const encodedTitle = encodeURIComponent(title);
+
+    const links = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+      whatsapp: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+    };
+
+    window.open(links[platform], '_blank', 'width=600,height=400');
+  };
+
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        onClick={() => handleShare('facebook')}
+        className="p-2 text-gray-600 dark:text-gray-400 hover:text-[#1877F2] dark:hover:text-[#1877F2] transition-colors"
+      >
+        <Facebook size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('twitter')}
+        className="p-2 text-gray-600 dark:text-gray-400 hover:text-[#1DA1F2] dark:hover:text-[#1DA1F2] transition-colors"
+      >
+        <Twitter size={18} />
+      </button>
+
+      <button
+        onClick={() => handleShare('whatsapp')}
+        className="p-2 text-gray-600 dark:text-gray-400 hover:text-[#25D366] dark:hover:text-[#25D366] transition-colors"
+      >
+        <MessageCircle size={18} />
+      </button>
+
+      <button
+        onClick={handleCopyLink}
+        className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+        title={copied ? 'Copied!' : 'Copy link'}
+      >
+        {copied ? <Check size={18} /> : <Link2 size={18} />}
+      </button>
+    </div>
+  );
+};
+
+/**
+ * ShareButton - Single share button with dropdown (NovaNews)
+ */
+export const ShareButton = ({
+  url,
+  title,
+  description,
+}: {
+  url: string;
+  title: string;
+  description?: string;
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+        setIsOpen(false);
+      }, 1500);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  };
+
+  const handleShare = (platform: string) => {
+    const encodedUrl = encodeURIComponent(url);
+    const encodedTitle = encodeURIComponent(title);
+    const encodedDescription = description ? encodeURIComponent(description) : '';
+
+    const links: Record<string, string> = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      twitter: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+      linkedin: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}&summary=${encodedDescription}`,
+      whatsapp: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+      email: `mailto:?subject=${encodedTitle}&body=${encodedDescription}%0A%0A${encodedUrl}`,
+    };
+
+    window.open(links[platform], '_blank', 'width=600,height=400');
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="px-4 py-2 bg-gradient-to-r from-[#D3000D] to-[#D70025] text-white rounded-lg hover:shadow-md transition-shadow font-medium inline-flex items-center gap-2"
+      >
+        <Share2 size={18} />
+        <span>Share</span>
+      </button>
+
+      {isOpen && (
+        <>
+          <div
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 z-10"
+          />
+          <div className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-card border border-gray-200 dark:border-border rounded-lg shadow-lg z-20 overflow-hidden">
+            <button
+              onClick={() => handleShare('facebook')}
+              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Facebook size={18} className="text-[#1877F2]" />
+              <span className="text-gray-900 dark:text-white">Facebook</span>
+            </button>
+
+            <button
+              onClick={() => handleShare('twitter')}
+              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Twitter size={18} className="text-[#1DA1F2]" />
+              <span className="text-gray-900 dark:text-white">Twitter</span>
+            </button>
+
+            <button
+              onClick={() => handleShare('linkedin')}
+              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Linkedin size={18} className="text-[#0A66C2]" />
+              <span className="text-gray-900 dark:text-white">LinkedIn</span>
+            </button>
+
+            <button
+              onClick={() => handleShare('whatsapp')}
+              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <MessageCircle size={18} className="text-[#25D366]" />
+              <span className="text-gray-900 dark:text-white">WhatsApp</span>
+            </button>
+
+            <button
+              onClick={() => handleShare('email')}
+              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              <Mail size={18} className="text-gray-600" />
+              <span className="text-gray-900 dark:text-white">Email</span>
+            </button>
+
+            <div className="border-t border-gray-200 dark:border-border" />
+
+            <button
+              onClick={handleCopyLink}
+              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-left"
+            >
+              {copied ? (
+                <>
+                  <Check size={18} className="text-green-600" />
+                  <span className="text-green-600">Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Link2 size={18} className="text-gray-600" />
+                  <span className="text-gray-900 dark:text-white">Copy link</span>
+                </>
+              )}
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+/**
+ * ArticleShareBar - Share bar for articles (NovaNews)
+ */
+export const ArticleShareBar = ({
+  url,
+  title,
+  position = 'sticky',
+}: {
+  url: string;
+  title: string;
+  position?: 'sticky' | 'fixed' | 'static';
+}) => {
+  const [likes, setLikes] = useState(0);
+  const [hasLiked, setHasLiked] = useState(false);
+
+  const handleLike = () => {
+    if (hasLiked) {
+      setLikes(likes - 1);
+      setHasLiked(false);
+    } else {
+      setLikes(likes + 1);
+      setHasLiked(true);
+    }
+  };
+
+  const positionClasses = {
+    sticky: 'sticky top-24',
+    fixed: 'fixed left-4 top-1/2 -translate-y-1/2',
+    static: '',
+  };
+
+  return (
+    <div className={`${positionClasses[position]}`}>
+      <div className="flex flex-col gap-2 p-3 bg-white dark:bg-card border border-gray-200 dark:border-border rounded-lg shadow-md">
         <button
-          onClick={handleCopyLink}
-          className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 dark:border-border text-gray-500 dark:text-gray-400 hover:bg-brand-navy dark:hover:bg-muted hover:text-white transition-colors"
-          title="Kopieer skakel"
-          aria-label="Kopieer skakel"
+          onClick={handleLike}
+          className={`p-3 rounded-lg transition-all flex flex-col items-center gap-1 ${
+            hasLiked
+              ? 'bg-gradient-to-r from-[#D3000D] to-[#D70025] text-white'
+              : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400'
+          }`}
         >
-          <Link2 size={18} />
+          <Heart size={20} className={hasLiked ? 'fill-current' : ''} />
+          <span className="text-xs font-medium">{likes}</span>
         </button>
+
+        <CompactSocialShare url={url} title={title} />
       </div>
+    </div>
+  );
+};
+
+/**
+ * ShareCount - Share count display
+ */
+export const ShareCount = ({
+  count,
+  label = 'shares',
+}: {
+  count: number;
+  label?: string;
+}) => {
+  return (
+    <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+      <Share2 size={16} />
+      <span className="font-medium">
+        {count} {label}
+      </span>
+    </div>
+  );
+};
+
+/**
+ * NativeShareButton - Native share API button (mobile)
+ */
+export const NativeShareButton = ({
+  url,
+  title,
+  text,
+}: {
+  url: string;
+  title: string;
+  text?: string;
+}) => {
+  const [isSupported, setIsSupported] = useState(false);
+
+  React.useEffect(() => {
+    setIsSupported('share' in navigator);
+  }, []);
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title,
+          text,
+          url,
+        });
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          console.error('Error sharing:', err);
+        }
+      }
+    }
+  };
+
+  if (!isSupported) {
+    return <ShareButton url={url} title={title} description={text} />;
+  }
+
+  return (
+    <button
+      onClick={handleShare}
+      className="px-4 py-2 bg-gradient-to-r from-[#D3000D] to-[#D70025] text-white rounded-lg hover:shadow-md transition-shadow font-medium inline-flex items-center gap-2"
+    >
+      <Share2 size={18} />
+      <span>Share</span>
+    </button>
+  );
+};
+
+/**
+ * SocialFollowButtons - Social media follow buttons (NovaNews)
+ */
+export const SocialFollowButtons = ({
+  profiles,
+}: {
+  profiles: {
+    facebook?: string;
+    twitter?: string;
+    linkedin?: string;
+    instagram?: string;
+  };
+}) => {
+  return (
+    <div className="flex items-center gap-3">
+      {profiles.facebook && (
+        <a
+          href={profiles.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-3 bg-[#1877F2] text-white rounded-lg hover:bg-[#0C63D4] transition-colors"
+        >
+          <Facebook size={20} />
+        </a>
+      )}
+
+      {profiles.twitter && (
+        <a
+          href={profiles.twitter}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-3 bg-[#1DA1F2] text-white rounded-lg hover:bg-[#0C85D0] transition-colors"
+        >
+          <Twitter size={20} />
+        </a>
+      )}
+
+      {profiles.linkedin && (
+        <a
+          href={profiles.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-3 bg-[#0A66C2] text-white rounded-lg hover:bg-[#004182] transition-colors"
+        >
+          <Linkedin size={20} />
+        </a>
+      )}
     </div>
   );
 };

@@ -99,14 +99,18 @@ export const TagArchivePage = () => {
     'Plaaslik': 'Plaaslike nuus en gebeure wat saak maak vir ons lesers.'
   };
 
-  const tagline = tagDescriptions[tagName] || `Argief van artikels oor ${tagName}.`;
+  const getTagDescription = () => {
+    return tagDescriptions[tagName] || `Argief van artikels oor ${tagName}.`;
+  };
+
+  const tagline = getTagDescription();
 
   return (
     <div className="bg-gray-50 dark:bg-background min-h-screen">
       <SEO 
-        title={`${tagName} - Die Papier`}
-        description={tagline}
-        keywords={`${tagName.toLowerCase()}, nuus, afrikaans, die papier`}
+        title={`${tagName} - Nova News`}
+        description={getTagDescription()}
+        keywords={`${tagName.toLowerCase()}, nuus, afrikaans, nova news`}
       />
       
       <LeaderboardAd section="tag" />

@@ -69,7 +69,7 @@ const BUTTON_STYLES: BlockStyleEntry[] = [
     targetBlock: 'core/button',
     category: 'core',
     cssClass: '',
-    description: 'Solid background (#E82C27 brand red), white text. Primary CTA button.',
+    description: 'Solid background (#D3000D brand red), white text. Primary CTA button.',
     jsonStyle: { color: { text: 'var:preset|color|base', background: 'var:preset|color|primary' }, border: { radius: 'var:preset|border-radius|400' }, spacing: { padding: { top: 'var:preset|spacing|x-small', bottom: 'var:preset|spacing|x-small', left: 'var:preset|spacing|medium', right: 'var:preset|spacing|medium' } } },
     wpThemeJson: {
       $schema: SCHEMA, version: V, title: 'Solid', slug: 'button-default',
@@ -365,7 +365,7 @@ const HEADING_STYLES: BlockStyleEntry[] = [
     targetBlock: 'core/heading',
     category: 'typography',
     cssClass: '.is-style-display',
-    description: 'H1-style display heading for hero sections (fluid scaling Roboto Serif).',
+    description: 'H1-style display heading for hero sections (fluid scaling Raleway).',
     jsonStyle: { typography: { fontFamily: 'var:preset|font-family|brand-serif', fontSize: 'var:preset|font-size|xxx-large', lineHeight: '1.1', fontWeight: '400' } },
     wpThemeJson: {
       $schema: SCHEMA, version: V, title: 'Display', slug: 'heading-display',
@@ -385,7 +385,7 @@ const HEADING_STYLES: BlockStyleEntry[] = [
     targetBlock: 'core/heading',
     category: 'typography',
     cssClass: '.is-style-card-compact',
-    description: 'Compact card heading (16px Roboto Serif). News card headings, event cards, competition cards.',
+    description: 'Compact card heading (16px Raleway). News card headings, event cards, competition cards.',
     jsonStyle: { typography: { fontFamily: 'var:preset|font-family|brand-serif', fontSize: 'var:preset|font-size|small', lineHeight: '1.5', fontWeight: '400' } },
     wpThemeJson: {
       $schema: SCHEMA, version: V, title: 'Card Compact', slug: 'heading-card-compact',
@@ -787,7 +787,7 @@ const ADDITIONAL_CORE_STYLES: BlockStyleEntry[] = [
     targetBlock: 'core/quote',
     category: 'typography',
     cssClass: '.is-style-large-serif',
-    description: 'Large italic serif quote (1.5rem Roboto Serif) centered with no borders. Citation in small sans-serif.',
+    description: 'Large italic serif quote (1.5rem Raleway) centered with no borders. Citation in small sans-serif.',
     jsonStyle: { typography: { fontFamily: 'var:preset|font-family|brand-serif', fontSize: '1.5rem', fontStyle: 'italic', lineHeight: '1.4' } },
     wpThemeJson: {
       $schema: SCHEMA, version: V, title: 'Large Serif', slug: 'quote-large-serif',

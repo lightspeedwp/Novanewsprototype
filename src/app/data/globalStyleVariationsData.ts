@@ -52,12 +52,12 @@ export const GLOBAL_STYLE_VARIATIONS: GlobalStyleVariation[] = [
     labelAf: 'Serif Oorheersing',
     category: 'global',
     filePath: 'styles/serif.json',
-    description: 'Typography variation using Roboto Serif for body text instead of Inter.',
+    description: 'Typography variation using Raleway for body text instead of Inter.',
     keyChanges: [
-      'Body font-family → Roboto Serif',
-      'H5/H6 font-family → Roboto Serif (instead of Inter)',
-      'Button font-family → Roboto Serif',
-      'All text uses serif typeface',
+      'Body font-family → Raleway',
+      'H5/H6 font-family → Raleway (instead of Inter)',
+      'Button font-family → Raleway',
+      'All text uses Raleway typeface',
     ],
   },
 
@@ -69,8 +69,8 @@ export const GLOBAL_STYLE_VARIATIONS: GlobalStyleVariation[] = [
     labelAf: 'Primêre Kleurpalet',
     category: 'color',
     filePath: 'styles/presets/colors.json',
-    description: 'Default brand palette with primary red (#E82C27) and secondary navy (#172134).',
-    keyChanges: ['Primary → #E82C27', 'Primary alt → #C41F20', 'Secondary → #172134', 'Secondary accent → #1A3A5F'],
+    description: 'Default brand palette with primary red (#D3000D) and secondary navy (#09082F).',
+    keyChanges: ['Primary → #D3000D', 'Primary alt → #D70025', 'Secondary → #09082F', 'Secondary accent → #11104D'],
   },
 
   // ─── Typography Presets (Consolidated in styles/presets/typography.json) ────
@@ -81,8 +81,8 @@ export const GLOBAL_STYLE_VARIATIONS: GlobalStyleVariation[] = [
     labelAf: 'Verstek Tipografie',
     category: 'typography',
     filePath: 'styles/presets/typography.json',
-    description: 'Default typography: Inter for body/UI, Roboto Serif for headings.',
-    keyChanges: ['Body → Inter', 'Headings → Roboto Serif', '8-step fluid size scale'],
+    description: 'Default typography: Inter for body/UI, Raleway for headings.',
+    keyChanges: ['Body → Inter', 'Headings → Raleway', '8-step fluid size scale'],
   },
 ];
 

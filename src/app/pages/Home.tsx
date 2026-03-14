@@ -1,4 +1,4 @@
-import React, { useMemo, lazy, Suspense } from 'react';
+import React, { useMemo } from 'react';
 import { HeroSlider } from '../components/home/HeroSlider';
 import { FeatureGrid } from '../components/home/FeatureGrid';
 import { BreakingNews } from '../components/home/BreakingNews';
@@ -6,7 +6,6 @@ import { CategorySection } from '../components/home/CategorySection';
 import { SidebarCategorySection } from '../components/home/SidebarCategorySection';
 import { SidebarEEditionPromo } from '../components/home/SidebarEEditionPromo';
 import { SidebarFeaturedCompetition } from '../components/home/SidebarFeaturedCompetition';
-import { SidebarDeliveryCTA } from '../components/home/SidebarDeliveryCTA';
 import { NewsletterCTA } from '../components/patterns/NewsletterCTA';
 import { Poll } from '../components/home/Poll';
 import { MultimediaSection } from '../components/home/MultimediaSection';
@@ -21,11 +20,6 @@ import { SEO } from '../components/common/SEO';
 import { LeaderboardAd, SidebarAds, TakeoverRails, StickyMobileFooter, MediumRectangleAd } from '../components/ads';
 import { useNavigate } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
-
-// Lazy-load QuoteSlider
-const QuoteSlider = lazy(() =>
-  import('../components/brand-quotes/QuoteSlider').then(m => ({ default: m.QuoteSlider }))
-);
 
 export const Home = () => {
   const navigate = useNavigate();
@@ -151,21 +145,9 @@ export const Home = () => {
             {/* Competitions Section — Single Featured Competition */}
             <SidebarFeaturedCompetition />
 
-            {/* Huisaflewering CTA Banner */}
-            <SidebarDeliveryCTA />
-
             {/* Additional Sidebar Ads */}
             <SidebarAds section="home" />
           </div>
-        </div>
-      </div>
-      
-      {/* Launch Campaign Quote Slider */}
-      <div className="w-full bg-gray-100 dark:bg-brand-navy py-12 mb-12 border-y border-gray-200 dark:border-border">
-        <div className="alignwide">
-          <Suspense fallback={<div>{t('common.loading')}</div>}>
-            <QuoteSlider className="rounded-xl overflow-hidden shadow-lg" />
-          </Suspense>
         </div>
       </div>
 

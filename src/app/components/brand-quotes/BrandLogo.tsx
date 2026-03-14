@@ -17,7 +17,7 @@ interface BrandLogoProps {
   className?: string;
 }
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({ color = "#E82C27", className = "" }) => {
+export const BrandLogo: React.FC<BrandLogoProps> = ({ color = "#D3000D", className = "" }) => {
   return (
     <div className={`relative ${className}`}>
       <svg className="block w-full h-full" fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 348 75">

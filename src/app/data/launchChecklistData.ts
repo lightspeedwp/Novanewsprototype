@@ -102,13 +102,13 @@ const PHASE_2: ChecklistPhase = {
     { id: 'p2-f-1', text: 'Create style.css with theme header metadata (Theme Name, Version, Text Domain)', checked: true },
     { id: 'p2-f-2', text: 'Build theme.json v3 schema ($schema: schemas.wp.org/trunk/theme.json)', checked: true },
     { id: 'p2-f-3', text: 'Configure color palette \u2014 10 semantic slugs (primary, primary-alt, secondary, secondary-accent, base, tertiary, border-light, main, main-accent, accent) in styles/presets/colors.json', checked: true },
-    { id: 'p2-f-4', text: 'Configure typography \u2014 2 font families: brand-serif (Roboto Serif) + brand-sans (Inter)', checked: true },
+    { id: 'p2-f-4', text: 'Configure typography \u2014 2 font families: brand-serif (Raleway) + brand-sans (Inter)', checked: true },
     { id: 'p2-f-5', text: 'Configure typography \u2014 9 font sizes (slugs 100\u2013900): 5 static (100\u2013500) + 4 fluid clamp() (600\u2013900)', checked: true },
     { id: 'p2-f-6', text: 'Define spacing scale \u2014 9 numeric slugs (10\u2013100) in styles/presets/spacing.json: 0.25rem\u20132.5rem', checked: true },
     { id: 'p2-f-7', text: 'Map shadow presets \u2014 elevation tokens (lightValue/darkValue from designTokens.ts)', checked: true },
     { id: 'p2-f-8', text: 'Configure border radius presets (radius.sm, radius.md, radius.lg, radius.xl, radius.full)', checked: true },
     { id: 'p2-f-9', text: 'Set layout widths \u2014 contentSize: 1280px, wideSize: 1400px (in styles/presets/layout.json)', checked: true },
-    { id: 'p2-f-10', text: 'Download Inter & Roboto Serif variable font files to fonts/ directory (GDPR-compliant local hosting — see fonts/README.md)', checked: false },
+    { id: 'p2-f-10', text: 'Download Inter & Raleway variable font files to fonts/ directory (GDPR-compliant local hosting — see fonts/README.md)', checked: false },
     { id: 'p2-f-11', text: 'Create functions.php \u2014 slim loader requiring inc/ files (setup.php, enqueue.php, patterns.php, block-styles.php, block-bindings.php, performance.php, font-collections.php, presets.php)', checked: true },
     { id: 'p2-f-12', text: 'Verify all CSS custom properties generate correctly (--wp--preset--color--*, --wp--preset--font-size--*, --wp--preset--spacing--*)', checked: true },
     { id: 'p2-f-13', text: 'Set up aspect ratio presets (16:9, 4:3, 1:1, 3:2)', checked: true },
@@ -436,14 +436,14 @@ const PHASE_9: ChecklistPhase = {
   expanded: false,
   items: [
     // Typography
-    { id: 'p9-ta-1', text: 'All headings use correct fonts (H1-H4 = Roboto Serif, H5-H6 = Inter)', checked: false },
+    { id: 'p9-ta-1', text: 'All headings use correct fonts (H1-H4 = Raleway, H5-H6 = Inter)', checked: false },
     { id: 'p9-ta-2', text: 'Body text uses Inter (all paragraphs, UI elements, forms)', checked: false },
-    { id: 'p9-ta-3', text: 'Font variation settings applied (Roboto Serif opsz, wdth, GRAD)', checked: false },
+    { id: 'p9-ta-3', text: 'Font variation settings applied (Raleway weights 400-600)', checked: false },
     { id: 'p9-ta-4', text: 'Fluid typography working (clamp values scale correctly 390px \u2192 1280px)', checked: false },
     { id: 'p9-ta-5', text: 'Text contrast ratios pass WCAG AA (4.5:1 minimum)', checked: false },
     // Colors
     { id: 'p9-ca-1', text: 'All colors use CSS variables (no hardcoded hex except brand/social)', checked: false },
-    { id: 'p9-ca-2', text: 'Brand colors consistent (#E82C27 red / #C41F20 hover, #172134 navy / #1A3A5F navy-light, #636375 muted, #C41F20 text-link-red)', checked: false },
+    { id: 'p9-ca-2', text: 'Brand colors consistent (#D3000D red / #D70025 hover, #09082F navy / #11104D navy-light, #636375 muted, #D70025 text-link-red)', checked: false },
     { id: 'p9-ca-3', text: 'Dark mode colors correct (light/dark variants for all tokens)', checked: false },
     // Spacing & Layout
     { id: 'p9-sl-1', text: 'Container widths: contentSize 1280px, wideSize 1400px (per layout.json preset)', checked: false },

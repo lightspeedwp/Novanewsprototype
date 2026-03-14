@@ -1,6 +1,6 @@
 import React from 'react';
 import { Clock, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { generateArticleSlug } from '../../utils/slugify';
 import { Article } from '../../types';
@@ -51,7 +51,7 @@ export const NewsCard = React.memo(({ article, variant = 'default' }: NewsCardPr
               loading="lazy"
             />
             {isSponsored && article.sponsorLogo && (
-               <div className="absolute bottom-0 right-0 w-6 h-6 bg-white p-0.5 rounded-tl shadow-sm">
+               <div className="absolute bottom-0 right-0 w-6 h-6 bg-white p-0.5 shadow-sm">
                  <ImageWithFallback src={article.sponsorLogo} alt="Sponsor" className="w-full h-full object-contain" />
                </div>
             )}
@@ -87,17 +87,20 @@ export const NewsCard = React.memo(({ article, variant = 'default' }: NewsCardPr
   // ── Compact variant — smaller card, no shadow ─────────────────────────
   if (variant === 'compact') {
     return (
-      <article className="group h-full flex flex-col">
+      <article className="group h-full flex flex-col transition-transform duration-200 hover:-translate-y-1">
         {article.imageUrl && (
-          <Link to={`/artikel/${articleSlug}`} className="block mb-2 relative">
+          <Link to={`/artikel/${articleSlug}`} className="block mb-2 relative overflow-hidden">
             <ImageWithFallback 
               src={article.imageUrl} 
               alt={article.title} 
-              className="w-full h-40 object-cover"
+              className="w-full h-40 object-cover transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
+            {/* Hover overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
              {isSponsored && article.sponsorLogo && (
-               <div className="absolute top-2 right-2 bg-white/90 p-1 rounded shadow-sm">
+               <div className="absolute top-2 right-2 bg-white/90 p-1 shadow-sm">
                  <ImageWithFallback src={article.sponsorLogo} alt="Sponsor" className="w-8 h-8 object-contain" />
                </div>
             )}
@@ -108,7 +111,7 @@ export const NewsCard = React.memo(({ article, variant = 'default' }: NewsCardPr
            <TagBadge />
         </div>
         
-        <h3 className="font-normal text-brand-navy dark:text-foreground mb-2 line-clamp-2 group-hover:text-brand-red transition-colors font-heading">
+        <h3 className="font-normal text-brand-navy dark:text-foreground mb-2 line-clamp-2 group-hover:text-[#D3000D] dark:group-hover:text-[#D70025] transition-colors font-heading">
           <Link to={`/artikel/${articleSlug}`}>
             {article.title}
           </Link>
@@ -150,7 +153,7 @@ export const NewsCard = React.memo(({ article, variant = 'default' }: NewsCardPr
               {...getResponsiveProps(article.imageUrl, 'featured')}
             />
              {isSponsored && article.sponsorLogo && (
-               <div className="absolute top-4 right-4 bg-white/95 p-1.5 rounded shadow-md">
+               <div className="absolute top-4 right-4 bg-white/95 p-1.5 shadow-md">
                  <ImageWithFallback src={article.sponsorLogo} alt="Sponsor" className="w-12 h-12 object-contain" />
                </div>
             )}
@@ -203,7 +206,7 @@ export const NewsCard = React.memo(({ article, variant = 'default' }: NewsCardPr
             {...getResponsiveProps(article.imageUrl, 'card')}
           />
            {isSponsored && article.sponsorLogo && (
-               <div className="absolute top-2 right-2 bg-white/90 p-1 rounded shadow-sm">
+               <div className="absolute top-2 right-2 bg-white/90 p-1 shadow-sm">
                  <ImageWithFallback src={article.sponsorLogo} alt="Sponsor" className="w-10 h-10 object-contain" />
                </div>
             )}

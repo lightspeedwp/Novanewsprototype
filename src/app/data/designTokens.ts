@@ -1,5 +1,5 @@
 /**
- * Design System Tokens — Die Papier
+ * Design System Tokens — Nova News
  * ──────────────────────────────────
  * Centralized, single-source-of-truth for every design token used in the project.
  * Derived from /src/styles/theme-tokens.css, theme-dark.css, theme-exports.css
@@ -35,9 +35,9 @@ export const COLOR_TOKENS: ColorToken[] = [
     cssVar: 'primary',
     figmaName: 'color.brand.primary',
     label: 'Primêr Rooi',
-    light: '#E82C27',
-    dark: '#E83050',
-    usage: 'Hoof CTA, aktiewe skakels, handelsmerk-kleur',
+    light: '#D3000D',
+    dark: '#D70025',
+    usage: 'Primary brand color — buttons, accents, interactive elements',
     tailwind: 'text-primary / bg-primary',
     category: 'brand',
   },
@@ -55,7 +55,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     cssVar: 'secondary',
     figmaName: 'color.brand.secondary',
     label: 'Navy',
-    light: '#172134',
+    light: '#09082F',
     dark: '#0A1018',
     usage: 'Hoonavigasie, voetteks, donker agtergronde, opskrifte',
     tailwind: 'text-secondary / bg-secondary',
@@ -139,8 +139,8 @@ export const COLOR_TOKENS: ColorToken[] = [
     cssVar: 'shadcn-primary',
     figmaName: 'shadcn.primary',
     label: 'ShadCN Primêr',
-    light: '#E82C27',
-    dark: '#E83050',
+    light: '#D3000D',
+    dark: '#D70025',
     usage: 'ShadCN Button primêr, Ring-kleur',
     tailwind: 'bg-primary text-primary',
     category: 'system',
@@ -181,8 +181,8 @@ export interface TypographyToken {
   /** Letter spacing (CSS value) */
   letterSpacing: string;
   /** Font family */
-  font: 'Inter' | 'Roboto Serif';
-  /** Font variation settings string (Roboto Serif only) */
+  font: 'Inter' | 'Raleway';
+  /** Font variation settings (removed - Raleway doesn't use variable font settings) */
   fontVariationSettings?: string;
   /** Text transform (H6 = uppercase) */
   textTransform?: string;
@@ -206,26 +206,24 @@ export interface TypographyToken {
 }
 
 export const TYPOGRAPHY_TOKENS: TypographyToken[] = [
-  // ── Fluid Headings (Roboto Serif 400) ──────────────────────────────────
+  // ── Fluid Headings (Raleway 400-600) ──────────────────────────────────
   {
     name: 'H1',
     label: 'Opskrif 1',
     size: 'clamp(2.25rem, 1.92rem + 1.35vw, 3rem)',
     sizePx: 48,
     sizeMobilePx: 36,
-    weight: '400',
-    weightNum: 400,
+    weight: '600',
+    weightNum: 600,
     lineHeight: '1.1',
     lineHeightPx: 52,
     letterSpacing: '-0.24px',
-    font: 'Roboto Serif',
-    fontVariationSettings: "'GRAD' -50, 'wdth' 64, 'opsz' 48",
+    font: 'Raleway',
     fluid: true,
     cssVars: {
       fontSize: '--text-xxx-large',
       lineHeight: '--lh-xxx-large',
       letterSpacing: '--ls-xxx-large',
-      fvs: '--fvs-xxx-large',
     },
     sample: 'Groot Impak Opskrif',
     usage: 'Bladsyopskrifte, heldgebiede',
@@ -238,19 +236,17 @@ export const TYPOGRAPHY_TOKENS: TypographyToken[] = [
     size: 'clamp(1.75rem, 1.69rem + 0.22vw, 1.875rem)',
     sizePx: 30,
     sizeMobilePx: 28,
-    weight: '400',
-    weightNum: 400,
+    weight: '600',
+    weightNum: 600,
     lineHeight: '1.2',
     lineHeightPx: 35,
     letterSpacing: '-0.24px',
-    font: 'Roboto Serif',
-    fontVariationSettings: "'GRAD' -50, 'wdth' 64, 'opsz' 30",
+    font: 'Raleway',
     fluid: true,
     cssVars: {
       fontSize: '--text-xx-large',
       lineHeight: '--lh-xx-large',
       letterSpacing: '--ls-xx-large',
-      fvs: '--fvs-xx-large',
     },
     sample: 'Hoofnuus van die Dag',
     usage: 'Seksie-opskrifte, kaart-titels',
@@ -267,14 +263,12 @@ export const TYPOGRAPHY_TOKENS: TypographyToken[] = [
     lineHeight: '1.3',
     lineHeightPx: 28,
     letterSpacing: '0',
-    font: 'Roboto Serif',
-    fontVariationSettings: "'GRAD' 0, 'wdth' 64, 'opsz' 24",
+    font: 'Raleway',
     fluid: false,
     cssVars: {
       fontSize: '--text-large',
       lineHeight: '--lh-large',
       letterSpacing: '--ls-large',
-      fvs: '--fvs-large',
     },
     sample: 'Belangrike Nuusopskrif',
     usage: 'Sub-seksie-opskrifte',
@@ -291,14 +285,12 @@ export const TYPOGRAPHY_TOKENS: TypographyToken[] = [
     lineHeight: '1.4',
     lineHeightPx: 28,
     letterSpacing: '0',
-    font: 'Roboto Serif',
-    fontVariationSettings: "'GRAD' 0, 'wdth' 64, 'opsz' 20",
+    font: 'Raleway',
     fluid: false,
     cssVars: {
       fontSize: '--text-medium',
       lineHeight: '--lh-medium',
       letterSpacing: '--ls-medium',
-      fvs: '--fvs-medium',
     },
     sample: 'Inleidende Sub-opskrif',
     usage: 'Kleinste serifopskrif, beklemtoning',
@@ -589,11 +581,11 @@ export const FONT_TOKENS: FontToken[] = [
   {
     name: 'font.heading',
     cssVar: '--font-heading',
-    family: 'Roboto Serif',
-    fallback: 'serif',
-    usage: 'Opskrifte, titels, prominente teks',
-    googleFontsUrl: 'https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght,GRAD@8..144,50..150,100..900,-50..100',
-    weights: [400],
+    family: 'Raleway',
+    fallback: 'sans-serif',
+    usage: 'Opskrifte (H1-H4), titels, prominente teks',
+    googleFontsUrl: 'https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900',
+    weights: [400, 600, 700],
   },
 ];
 
@@ -675,7 +667,7 @@ export function extractDesignTokensJSON(): DesignTokenExport {
 
   return {
     meta: {
-      project: 'Die Papier',
+      project: 'Nova News',
       version: '1.1.0',
       generatedAt: new Date().toISOString(),
       source: '/src/styles/theme-tokens.css',

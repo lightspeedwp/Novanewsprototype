@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { Badge } from '../ui/badge';
-import { TrendingUp, ChevronRight, FileText } from 'lucide-react';
 import { ScrollDownArrow } from '../common/ScrollDownArrow';
 import { TOP_STORIES, LATEST_NEWS } from '../../data/articles';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { ArticleLink } from '../common/ArticleLink';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { generateArticleSlug } from '../../utils/slugify';
@@ -60,7 +58,7 @@ export const Hero = () => {
                     {mainStory.excerpt}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <span className="bg-brand-red hover:bg-brand-red-hover text-white px-6 py-2.5 rounded font-bold transition-colors flex items-center gap-2 w-fit text-sm">
+                    <span className="bg-brand-red hover:bg-brand-red-hover text-white px-6 py-2.5 font-bold transition-colors flex items-center gap-2 w-fit text-sm">
                       {t('home.hero.readMore')}
                       <ChevronRight size={16} />
                     </span>
@@ -74,7 +72,7 @@ export const Hero = () => {
           <div className="w-full lg:w-[300px] flex-shrink-0">
             
             {/* Nuusflitse Section (Moved from Home.tsx) */}
-            <div className="bg-white dark:bg-custom-base-2 p-6 rounded-lg border border-gray-200 dark:border-custom-base-3 h-full">
+            <div className="bg-white dark:bg-custom-base-2 p-6 border border-gray-200 dark:border-custom-base-3 h-full">
               <div className="flex items-center gap-2 mb-6 border-b border-gray-200 dark:border-custom-base-3 pb-4">
                 <div className="w-2 h-8 bg-brand-red"></div>
                 <h2
@@ -103,12 +101,13 @@ export const Hero = () => {
                 ))}
               </div>
 
-              <button 
+              <Button 
                 onClick={() => navigate('/nuus')}
-                className="w-full mt-4 py-2 text-center text-brand-navy-light dark:text-brand-navy-light border border-brand-navy-light dark:border-brand-navy-light rounded font-bold hover:bg-brand-navy-light dark:hover:bg-input hover:text-white transition-colors text-xs"
+                variant="outline"
+                className="w-full mt-4"
               >
                 {t('home.hero.loadMoreNews')}
-              </button>
+              </Button>
             </div>
 
           </div>

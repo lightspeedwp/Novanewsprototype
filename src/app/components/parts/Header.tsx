@@ -1,5 +1,5 @@
 import React, { useState, memo, useCallback, useEffect, useMemo } from 'react';
-import { Search, User, X, ShoppingCart, Menu, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Search, User, X, ShoppingCart, Menu, Facebook, Instagram, Linkedin, FileText } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { Logo } from '../common/Logo';
 import { MobileMenu } from './MobileMenu';
@@ -7,10 +7,10 @@ import { HEADER_TOP_BAR_LINKS, HEADER_CATEGORY_BAR_LINKS, SOCIAL_LINKS, getHeade
 import { HEADER_UI } from '../../data/header';
 import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 import { Button } from '../ui/button';
 import { ThemeToggle } from '../common/ThemeToggle';
 import { LanguageToggle } from '../common/LanguageToggle';
-import headerTexture from 'figma:asset/59f5f21fc3ab664ddea62e2cde218d15718c0a5b.png';
 import {
   Sheet,
   SheetContent,
@@ -41,6 +41,7 @@ CleanButton.displayName = 'CleanButton';
 export const Header = memo(() => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { theme } = useTheme();
   
   const topBarLinks = useMemo(() => getHeaderTopBarLinks(t), [t]);
   const categoryLinks = useMemo(() => getHeaderCategoryBarLinks(t), [t]);
@@ -122,6 +123,9 @@ export const Header = memo(() => {
 
   return (
     <header className="flex flex-col sticky top-0 z-50 shadow-sm">
+      {/* NovaNews Accent Stripe */}
+      <div className="h-1 bg-gradient-to-r from-[#D3000D] via-[#D70025] to-[#D3000D]"></div>
+      
       {/* Top Bar - Black */}
       <div className="bg-black dark:bg-background text-white hidden lg:block">
         <div className="w-full max-w-[1440px] mx-auto h-10 flex justify-center items-center gap-6 text-xs md:text-sm" style={{ paddingLeft: 'clamp(1rem, 4vw, 2rem)', paddingRight: 'clamp(1rem, 4vw, 2rem)' }}>
@@ -167,28 +171,14 @@ export const Header = memo(() => {
       </div>
 
       {/* Main Header Area - Logo & Functional Icons */}
-      <div className="relative overflow-hidden text-white border-b border-gray-800"
-           style={{
-             background: 'var(--gradient-brand-red)'
-           }}>
-        {/* Textured Background Overlay - Full width, behind content */}
-        <div 
-          className="absolute inset-0 z-0 pointer-events-none mix-blend-multiply opacity-100"
-          style={{
-            backgroundImage: `url(${headerTexture})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
-        />
-
+      <div className="relative bg-white dark:bg-background border-b border-gray-200 dark:border-gray-800">
         <div className="w-full max-w-[1440px] mx-auto relative" style={{ paddingLeft: 'clamp(1rem, 4vw, 2rem)', paddingRight: 'clamp(1rem, 4vw, 2rem)' }}>
           <div className="flex justify-between items-center h-[80px] lg:h-[124px] relative z-10">
             
             {/* Logo - left-aligned */}
             <div className={`flex items-center flex-shrink-0 transition-opacity duration-200 ${searchOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
               <Link to="/" className="flex items-center">
-                <Logo className="h-8 sm:h-10 lg:h-[64px] w-auto max-w-[180px] sm:max-w-[200px] lg:max-w-none" variant="white" />
+                <Logo className="h-8 sm:h-10 lg:h-[64px] w-auto max-w-[180px] sm:max-w-[200px] lg:max-w-none" variant={theme === 'dark' ? 'white' : 'default'} />
               </Link>
             </div>
 
@@ -206,12 +196,12 @@ export const Header = memo(() => {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t('header.search')}
                       autoFocus
-                      className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent text-lg"
+                      className="w-full px-4 py-3 bg-white dark:bg-muted border border-gray-300 dark:border-border text-brand-navy dark:text-foreground placeholder-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent text-lg"
                     />
                     <button 
                       type="button"
                       onClick={() => { setSearchOpen(false); setSearchQuery(''); }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-navy dark:hover:text-foreground"
                     >
                       <X size={20} />
                     </button>
@@ -255,12 +245,12 @@ export const Header = memo(() => {
               </div>
 
               {/* Theme toggle - desktop only, mobile uses MobileMenu */}
-              <ThemeToggle variant="icon" className="hidden lg:flex text-white hover:text-yellow-300" />
+              <ThemeToggle variant="icon" className="hidden lg:flex text-brand-navy dark:text-foreground hover:text-brand-red" />
 
               {/* Search toggle */}
               {!searchOpen && (
                 <button 
-                  className="flex p-2 text-white hover:text-red-400 items-center gap-1 transition-colors" 
+                  className="flex p-2 text-brand-navy dark:text-foreground hover:text-brand-red items-center gap-1 transition-colors" 
                   onClick={handleSearchToggle}
                   title={t('header.search')}
                   aria-label={t('header.search')}
@@ -273,7 +263,7 @@ export const Header = memo(() => {
               <Sheet>
                 <SheetTrigger asChild>
                   <CleanButton 
-                    className="p-2 text-white hover:text-red-400 flex items-center gap-1 transition-colors relative"
+                    className="p-2 text-brand-navy dark:text-foreground hover:text-brand-red flex items-center gap-1 transition-colors relative"
                     title={t('header.cart')}
                     aria-label={t('header.cart')}
                   >
@@ -355,17 +345,21 @@ export const Header = memo(() => {
                 </SheetContent>
               </Sheet>
 
-              <Link 
-                to="/my-rekening" 
-                className="flex p-2 text-white hover:text-red-400 items-center gap-1 transition-colors"
-                title={t('header.account')}
-                aria-label={t('header.account')}
+              <Link
+                to="/my-rekening"
+                className="hidden lg:flex items-center justify-center p-2 text-white/70 hover:text-white transition-colors"
+                title={HEADER_UI.account}
+                aria-label={HEADER_UI.account}
               >
                 <User size={22} />
               </Link>
 
-              <Link to="/inteken/aflewering" className="hidden lg:block bg-brand-red text-white px-7 py-2.5 rounded text-sm font-bold hover:bg-brand-red-hover transition-colors ml-2 whitespace-nowrap tracking-wide">
-                {t('header.delivery')}
+              <Link 
+                to="/e-uitgawes" 
+                className="hidden lg:flex items-center gap-2 bg-brand-red text-white px-6 py-2.5 rounded text-sm font-bold hover:bg-brand-red-hover transition-colors ml-2 whitespace-nowrap tracking-wide"
+              >
+                <FileText size={16} />
+                {HEADER_UI.freeEditionsButton}
               </Link>
 
               {/* Mobile menu trigger - far right on mobile */}

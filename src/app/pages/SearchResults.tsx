@@ -147,8 +147,8 @@ export const SearchResultsPage = () => {
     <div className="bg-gray-50 dark:bg-background min-h-screen">
       <SEO
         title={query ? `Soekresultate vir "${query}"` : SEARCH_UI.title}
-        description={query ? `Soek resultate vir "${query}" op Die Papier. ${results.length} artikels gevind.` : 'Soek deur al Die Papier se nuus, sport, sake, en meer.'}
-        keywords={`soek, ${query}, nuus, afrikaans, die papier`}
+        description={query ? `Soek resultate vir "${query}" op Nova News. ${results.length} artikels gevind.` : 'Soek deur al Nova News se nuus, sport, sake, en meer.'}
+        keywords={`soek, ${query}, nuus, afrikaans, nova news`}
       />
 
       {/* Header Leaderboard Ad */}
@@ -160,14 +160,17 @@ export const SearchResultsPage = () => {
           <div className="flex-1 min-w-0">
             {/* Search Header */}
             <div className="mb-6">
-              <h1
-                className="text-4xl md:text-5xl font-normal text-brand-navy dark:text-foreground font-heading mb-4"
-                style={{ fontVariationSettings: "var(--fvs-h1)", lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}
-              >
-                {SEARCH_UI.title}
-              </h1>
+              {/* Title with Nova accent */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-1 h-10 bg-gradient-to-b from-[#D3000D] to-[#D70025] rounded-full"></div>
+                <h1
+                  className="text-4xl md:text-5xl font-bold text-[#09082F] dark:text-white font-heading"
+                >
+                  {SEARCH_UI.title}
+                </h1>
+              </div>
 
-              {/* Search Bar */}
+              {/* Search Bar - NovaNews styled */}
               <form onSubmit={handleSearch} className="relative">
                 <div className="relative">
                   <input
@@ -175,14 +178,14 @@ export const SearchResultsPage = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={SEARCH_UI.placeholder}
-                    className="w-full px-6 py-4 pr-24 border-2 border-gray-300 dark:border-border rounded-lg focus:outline-none focus:border-primary dark:focus:border-primary transition-colors text-lg bg-white dark:bg-card dark:text-foreground dark:placeholder:text-gray-500"
+                    className="w-full px-6 py-4 pr-32 border-2 border-gray-300 dark:border-border rounded-lg focus:outline-none focus:border-[#D3000D] dark:focus:border-[#D70025] focus:ring-2 focus:ring-[#D3000D]/20 dark:focus:ring-[#D70025]/20 transition-all text-lg bg-white dark:bg-card dark:text-foreground dark:placeholder:text-gray-500"
                     autoFocus
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={clearSearch}
-                      className="absolute right-16 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                      className="absolute right-20 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#D3000D] dark:hover:text-[#D70025] transition-colors"
                       aria-label={SEARCH_UI.clear}
                     >
                       <X size={20} />
@@ -190,7 +193,7 @@ export const SearchResultsPage = () => {
                   )}
                   <button
                     type="submit"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white px-4 py-2 rounded-md hover:bg-brand-red-hover transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-gradient-to-r from-[#D3000D] to-[#D70025] text-white px-5 py-2 rounded-md hover:shadow-lg hover:from-[#B80000] hover:to-[#C00020] transition-all font-bold"
                     aria-label={SEARCH_UI.searchButton}
                   >
                     <Search size={20} />
@@ -199,17 +202,17 @@ export const SearchResultsPage = () => {
               </form>
             </div>
 
-            {/* Category Filters - Desktop */}
+            {/* Category Filters - Desktop with Nova styling */}
             <div className="hidden md:flex items-center gap-2 mb-6 flex-wrap">
-              <SlidersHorizontal size={14} className="text-gray-400 mr-1" />
+              <SlidersHorizontal size={14} className="text-[#D3000D] dark:text-[#D70025] mr-1" />
               {FILTER_CATEGORIES.map(cat => (
                 <button
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${
+                  className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-200 ${
                     selectedCategory === cat
-                      ? 'bg-primary text-white'
-                      : 'bg-gray-100 dark:bg-muted text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-muted'
+                      ? 'bg-gradient-to-r from-[#D3000D] to-[#D70025] text-white shadow-md hover:shadow-lg'
+                      : 'bg-gray-100 dark:bg-muted text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-card hover:text-[#D3000D] dark:hover:text-[#D70025]'
                   }`}
                 >
                   {cat}

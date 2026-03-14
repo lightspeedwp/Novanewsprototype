@@ -1,5 +1,5 @@
 /**
- * themeJsonData.ts — Typed Die Papier theme.json data for dev tools.
+ * themeJsonData.ts — Typed Nova News theme.json data for dev tools.
  *
  * CANONICAL SOURCE: /wordpress-export/themes/die-papier-theme/theme.json
  * This file provides typed interfaces and the data for the ThemeJsonViewer dev tool.
@@ -114,7 +114,7 @@ export interface ThemeJsonV3 {
   customTemplates: ThemeJsonCustomTemplate[];
 }
 
-// ─── Die Papier theme.json data ─────────────────────────────────────────────
+// ─── Nova News theme.json data ─────────────────────────────────────────────
 
 export const DIE_PAPIER_THEME_JSON: ThemeJsonV3 = {
   $schema: "https://schemas.wp.org/wp/6.8/theme.json",
@@ -125,32 +125,32 @@ export const DIE_PAPIER_THEME_JSON: ThemeJsonV3 = {
     color: {
       defaultPalette: false,
       palette: [
-        { slug: "primary", color: "#E82C27", name: "Brand Red" },
-        { slug: "primary-alt", color: "#C41F20", name: "Brand Red (Darker)" },
-        { slug: "secondary", color: "#172134", name: "Brand Navy" },
-        { slug: "secondary-accent", color: "#1A3A5F", name: "Navy Light" },
+        { slug: "primary", color: "#D3000D", name: "Brand Red" },
+        { slug: "primary-alt", color: "#D70025", name: "Brand Red (Hover)" },
+        { slug: "secondary", color: "#09082F", name: "Brand Navy" },
+        { slug: "secondary-accent", color: "#11104D", name: "Navy Light" },
         { slug: "base", color: "#FFFFFF", name: "White" },
         { slug: "tertiary", color: "#F0F0F0", name: "Brand Light" },
         { slug: "border-light", color: "#DDDDDD", name: "Border Base" },
         { slug: "main", color: "#2c2c2c", name: "Foreground" },
         { slug: "main-accent", color: "#636375", name: "Muted Foreground" },
-        { slug: "accent", color: "#C41F20", name: "Text Link Red" },
+        { slug: "accent", color: "#D70025", name: "Text Link Red" },
       ],
     },
     typography: {
       fontFamilies: [
         {
-          fontFamily: '"Roboto Serif", serif',
+          fontFamily: '\"Raleway\", sans-serif',
           slug: "brand-serif",
-          name: "Brand Serif",
+          name: "Brand Heading",
         },
         {
-          fontFamily: '"Inter", sans-serif',
+          fontFamily: '\"Inter\", sans-serif',
           slug: "brand-sans",
           name: "Brand Sans",
         },
-        { fontFamily: '"Roboto Serif", serif', slug: "heading", name: "Heading (alias)" },
-        { fontFamily: '"Inter", sans-serif', slug: "body", name: "Body (alias)" },
+        { fontFamily: '\"Raleway\", sans-serif', slug: "heading", name: "Heading (alias)" },
+        { fontFamily: '\"Inter\", sans-serif', slug: "body", name: "Body (alias)" },
       ],
       fontSizes: [
         { slug: "x-small", size: "0.6875rem", name: "Extra Small" },
@@ -373,8 +373,8 @@ export const THEME_JSON_SECTIONS: ThemeJsonSection[] = [
     key: 'elements',
     labelAf: 'Element Style',
     labelEn: 'Element Styles',
-    descAf: 'Globale style vir h1-h6, knoppies — Roboto Serif koppe, Inter liggaam',
-    descEn: 'Global styles for h1-h6, buttons — Roboto Serif headings, Inter body',
+    descAf: 'Globale style vir h1-h6, knoppies — Raleway koppe, Inter liggaam',
+    descEn: 'Global styles for h1-h6, buttons — Raleway headings, Inter body',
     itemCount: THEME_JSON_SUMMARY.elementStyleCount,
     icon: '🏷️',
   },

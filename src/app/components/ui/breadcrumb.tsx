@@ -40,11 +40,14 @@ function BreadcrumbLink({
 }) {
   const Comp = asChild ? Slot : "a";
 
+  // Filter out Figma-specific props that shouldn't be passed to DOM elements
+  const { _fgT, _fgt, _fgS, _fgs, _fgB, _fgb, ...cleanProps } = props as any;
+
   return (
     <Comp
       data-slot="breadcrumb-link"
       className={cn("hover:text-foreground transition-colors", className)}
-      {...props}
+      {...cleanProps}
     />
   );
 }

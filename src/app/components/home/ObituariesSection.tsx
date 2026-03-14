@@ -1,6 +1,6 @@
 import React from 'react';
 import { Flower2, MapPin, Calendar, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { OBITUARIES } from '../../data/obituaries';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useLanguage } from '../../context/LanguageContext';
@@ -34,9 +34,9 @@ export const ObituariesSection = () => {
             <Link
               key={obit.id}
               to={`/doodsberrigte/${obit.slug}`}
-              className="group flex items-start gap-4 bg-gray-50 dark:bg-card rounded-lg p-5 border border-gray-100 dark:border-border hover:border-brand-red/30 dark:hover:border-primary/30 hover:shadow-sm transition-[box-shadow,border-color]"
+              className="group flex items-start gap-4 bg-gray-50 dark:bg-card p-5 border border-gray-100 dark:border-border hover:border-brand-red/30 dark:hover:border-primary/30 hover:shadow-sm transition-[box-shadow,border-color]"
             >
-              <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-gray-200 dark:border-border group-hover:border-brand-red dark:group-hover:border-primary transition-colors">
+              <div className="w-16 h-16 overflow-hidden flex-shrink-0 border-2 border-gray-200 dark:border-border group-hover:border-brand-red dark:group-hover:border-primary transition-colors">
                 <ImageWithFallback
                   src={obit.imageUrl}
                   alt={obit.name}
@@ -67,7 +67,7 @@ export const ObituariesSection = () => {
         <div className="mt-8 text-center">
           <Link
             to="/doodsberrigte"
-            className="inline-block bg-brand-navy text-white font-bold px-8 py-3 rounded hover:bg-brand-navy-light dark:hover:bg-brand-navy-light transition-colors text-sm"
+            className="inline-block bg-brand-navy text-white font-bold px-8 py-3 hover:bg-brand-navy-light dark:hover:bg-brand-navy-light transition-colors text-sm"
           >
             {t('obituaries.viewAll')}
           </Link>

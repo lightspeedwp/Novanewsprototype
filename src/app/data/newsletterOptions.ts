@@ -45,7 +45,7 @@ export const INITIAL_NEWSLETTERS: NewsletterOption[] = [
   {
     id: 'promotions',
     name: 'Spesiale Aanbiedinge & Kompetisies',
-    description: 'Eksklusiewe aanbiedings, afslag en kompetisies vir Die Papier-lesers.',
+    description: 'Eksklusiewe aanbiedings, afslag en kompetisies vir Nova News-lesers.',
     frequency: 'Geleentheid',
     subscribed: false,
   },

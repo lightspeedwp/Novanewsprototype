@@ -3,7 +3,8 @@ import { MessageSquare, User, ThumbsUp, Reply, Flag, Clock, LogIn, UserCircle, E
 import { Link } from 'react-router';
 import { Button } from '@/app/components/ui/button';
 import { toast } from 'sonner';
-import { COMMENTS_UI, MOCK_COMMENTS } from '../../data/comments';
+import { MOCK_COMMENTS } from '../../data/comments';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface CommentsSectionProps {
   articleId: number;
@@ -28,6 +29,7 @@ interface Comment {
  * Logged-in users can submit comments.
  */
 export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSectionProps) => {
+  const { t } = useLanguage();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [showReplyFormId, setShowReplyFormId] = useState<number | null>(null);
@@ -38,11 +40,11 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
     e.preventDefault();
     
     if (!commentText.trim()) {
-      toast.error(COMMENTS_UI.messages.enterComment);
+      toast.error(t('comments.messages.enterComment'));
       return;
     }
 
-    toast.success(COMMENTS_UI.messages.submitSuccess);
+    toast.success(t('comments.messages.submitSuccess'));
     setCommentText('');
   };
 
@@ -62,7 +64,7 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
                 fontSize: 'var(--text-h2)',
               }}
             >
-              {COMMENTS_UI.header} ({mockComments.length})
+              {t('comments.header')} ({mockComments.length})
             </h2>
           </div>
           
@@ -70,19 +72,19 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
           <button
             onClick={() => setIsLoggedIn(!isLoggedIn)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 dark:border-border bg-gray-50 dark:bg-card text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-muted transition-colors"
-            title={COMMENTS_UI.auth.toggleTitle}
+            title={t('comments.auth.toggleTitle')}
           >
             {isLoggedIn ? (
               <>
                 <UserCircle size={16} className="text-green-600 dark:text-green-400" />
-                <span>{COMMENTS_UI.auth.loggedInAs} <span className="font-bold text-brand-navy dark:text-foreground">{COMMENTS_UI.mockUser}</span></span>
-                <span className="text-[10px] bg-gray-200 dark:bg-muted text-gray-500 dark:text-gray-400 rounded px-1.5 py-0.5 ml-1">{COMMENTS_UI.auth.demoTag}</span>
+                <span>{t('comments.auth.loggedInAs')} <span className="font-bold text-brand-navy dark:text-foreground">{t('comments.mockUser')}</span></span>
+                <span className="text-[10px] bg-gray-200 dark:bg-muted text-gray-500 dark:text-gray-400 rounded px-1.5 py-0.5 ml-1">{t('comments.auth.demoTag')}</span>
               </>
             ) : (
               <>
                 <Eye size={16} className="text-gray-400 dark:text-gray-500" />
-                <span>{COMMENTS_UI.auth.visitorView}</span>
-                <span className="text-[10px] bg-gray-200 dark:bg-muted text-gray-500 dark:text-gray-400 rounded px-1.5 py-0.5 ml-1">{COMMENTS_UI.auth.demoTag}</span>
+                <span>{t('comments.auth.visitorView')}</span>
+                <span className="text-[10px] bg-gray-200 dark:bg-muted text-gray-500 dark:text-gray-400 rounded px-1.5 py-0.5 ml-1">{t('comments.auth.demoTag')}</span>
               </>
             )}
           </button>
@@ -107,11 +109,11 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
                     fontSize: 'var(--text-h3)',
                   }}
                 >
-                  {COMMENTS_UI.loggedOut.title}
+                  {t('comments.loggedOut.title')}
                 </h3>
                 <p 
                   className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: COMMENTS_UI.loggedOut.description }}
+                  dangerouslySetInnerHTML={{ __html: t('comments.loggedOut.description') }}
                 />
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                   <Link
@@ -119,24 +121,24 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
                     className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold px-6 py-2.5 rounded-lg transition-colors"
                   >
                     <UserCircle size={18} />
-                    {COMMENTS_UI.loggedOut.registerButton}
+                    {t('comments.loggedOut.registerButton')}
                   </Link>
                   <span className="text-sm text-gray-500 dark:text-gray-400">
-                    {COMMENTS_UI.loggedOut.loginPrompt}{' '}
+                    {t('comments.loggedOut.loginPrompt')}{' '}
                     <Link to="/my-rekening" className="text-brand-red font-bold hover:underline">
-                      {COMMENTS_UI.loggedOut.loginLink}
+                      {t('comments.loggedOut.loginLink')}
                     </Link>
                   </span>
                 </div>
                 <div className="mt-4 pt-4 border-t border-gray-200 dark:border-input">
                   <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
                     <Shield size={12} className="shrink-0" />
-                    {COMMENTS_UI.moderation.prefix}{' '}
+                    {t('comments.moderation.prefix')}{' '}
                     <Link 
                       to="/beleid/kommentaarbeleid" 
                       className="text-brand-red font-bold hover:underline"
                     >
-                      {COMMENTS_UI.moderation.linkText}
+                      {t('comments.moderation.linkText')}
                     </Link>.
                   </p>
                 </div>
@@ -152,18 +154,18 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-brand-red flex items-center justify-center text-white font-bold">
-                {COMMENTS_UI.mockUser.charAt(0)}
+                {t('comments.mockUser').charAt(0)}
               </div>
               <div>
-                <p className="font-bold text-brand-navy dark:text-foreground text-sm">{COMMENTS_UI.mockUser}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{COMMENTS_UI.loggedIn.prompt}</p>
+                <p className="font-bold text-brand-navy dark:text-foreground text-sm">{t('comments.mockUser')}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{t('comments.loggedIn.prompt')}</p>
               </div>
             </div>
             <form onSubmit={handleSubmitComment}>
               <textarea
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder={COMMENTS_UI.loggedIn.placeholder}
+                placeholder={t('comments.loggedIn.placeholder')}
                 className="w-full border border-gray-300 dark:border-input rounded-lg p-4 min-h-[120px] focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent resize-none bg-white dark:bg-background dark:text-foreground text-sm"
                 maxLength={1000}
               />
@@ -171,16 +173,16 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
               <div className="flex items-center justify-between mt-4">
                 <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
                   <Shield size={12} />
-                  {COMMENTS_UI.moderation.prefix}{' '}
+                  {t('comments.moderation.prefix')}{' '}
                   <Link to="/beleid/kommentaarbeleid" className="text-brand-red font-bold hover:underline">
-                    {COMMENTS_UI.moderation.linkText}
+                    {t('comments.moderation.linkText')}
                   </Link>.
                 </p>
                 <Button
                   type="submit"
                   className="bg-brand-red hover:bg-brand-red-hover text-white px-6 py-2 rounded-lg font-bold"
                 >
-                  {COMMENTS_UI.loggedIn.submitButton}
+                  {t('comments.loggedIn.submitButton')}
                 </Button>
               </div>
             </form>
@@ -205,7 +207,7 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
           <div className="text-center py-12 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
             <MessageSquare className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
             <p className="text-gray-500 dark:text-gray-400 mb-4">
-              {COMMENTS_UI.messages.empty}
+              {t('comments.messages.empty')}
             </p>
             {!isLoggedIn && (
               <Link
@@ -213,7 +215,7 @@ export const CommentsSection = ({ articleId, commentCount = 0 }: CommentsSection
                 className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white px-6 py-2 rounded-lg font-bold transition-colors"
               >
                 <UserCircle size={16} />
-                {COMMENTS_UI.messages.registerToComment}
+                {t('comments.messages.registerToComment')}
               </Link>
             )}
           </div>
@@ -237,11 +239,12 @@ const CommentItem = ({
   showReplyFormId: number | null;
   setShowReplyFormId: (id: number | null) => void;
 }) => {
+  const { t } = useLanguage();
   const [isLiked, setIsLiked] = useState(false);
 
   const handleLike = () => {
     if (!isLoggedIn) {
-      toast.info(COMMENTS_UI.messages.loginRequiredLike);
+      toast.info(t('comments.messages.loginRequiredLike'));
       return;
     }
     setIsLiked(!isLiked);
@@ -249,14 +252,14 @@ const CommentItem = ({
 
   const handleReply = () => {
     if (!isLoggedIn) {
-      toast.info(COMMENTS_UI.messages.loginRequiredReply);
+      toast.info(t('comments.messages.loginRequiredReply'));
       return;
     }
     setShowReplyFormId(showReplyFormId === comment.id ? null : comment.id);
   };
 
   const handleReport = () => {
-    toast.info(COMMENTS_UI.messages.reportComingSoon);
+    toast.info(t('comments.messages.reportComingSoon'));
   };
 
   return (
@@ -282,7 +285,7 @@ const CommentItem = ({
           <button
             onClick={handleReport}
             className="text-gray-400 hover:text-red-500 transition-colors p-1"
-            title={COMMENTS_UI.actions.reportTooltip}
+            title={t('comments.actions.reportTooltip')}
           >
             <Flag size={16} />
           </button>
@@ -309,7 +312,7 @@ const CommentItem = ({
               className="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-brand-red transition-colors"
             >
               <Reply size={16} />
-              <span>{COMMENTS_UI.actions.reply}</span>
+              <span>{t('comments.actions.reply')}</span>
             </button>
           )}
         </div>
@@ -319,12 +322,12 @@ const CommentItem = ({
           <div className="mt-4 pt-4 border-t border-gray-100 dark:border-border">
             <div className="flex items-center gap-2 mb-3">
               <div className="w-7 h-7 rounded-full bg-brand-red flex items-center justify-center text-white text-xs font-bold">
-                {COMMENTS_UI.mockUser.charAt(0)}
+                {t('comments.mockUser').charAt(0)}
               </div>
-              <span className="text-xs text-gray-500 dark:text-gray-400">Antwoord as <span className="font-bold text-brand-navy dark:text-foreground">{COMMENTS_UI.mockUser}</span></span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">{t('comments.actions.replyAs')} <span className="font-bold text-brand-navy dark:text-foreground">{t('comments.mockUser')}</span></span>
             </div>
             <textarea
-              placeholder="Skryf jou antwoord..."
+              placeholder={t('comments.actions.writeReply')}
               className="w-full border border-gray-300 dark:border-input rounded-lg p-3 text-sm min-h-[80px] focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent resize-none bg-white dark:bg-background dark:text-foreground"
             />
             <div className="flex gap-2 mt-2">
@@ -333,16 +336,16 @@ const CommentItem = ({
                 variant="outline"
                 className="text-sm px-4 py-1"
               >
-                {COMMENTS_UI.actions.cancel}
+                {t('comments.actions.cancel')}
               </Button>
               <Button
                 onClick={() => {
-                  toast.success(COMMENTS_UI.messages.replySuccess);
+                  toast.success(t('comments.messages.replySuccess'));
                   setShowReplyFormId(null);
                 }}
                 className="bg-brand-red hover:bg-brand-red-hover text-white text-sm px-4 py-1"
               >
-                {COMMENTS_UI.actions.reply}
+                {t('comments.actions.reply')}
               </Button>
             </div>
           </div>

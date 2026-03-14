@@ -687,3 +687,28 @@
     );
   }
 }
+
+/* NovaNews Custom Animations */
+@theme inline {
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  --animate-fade-in: fade-in-nova 0.3s ease-in;
+  @keyframes fade-in-nova {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

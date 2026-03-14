@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router';
+import { Link } from './SafeLink';
 import { X, Cookie } from 'lucide-react';
 import { COOKIE_BANNER } from '../../data/cookieBanner';
 

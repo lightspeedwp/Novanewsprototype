@@ -1,6 +1,6 @@
 # Nova News — Canonical Design System Guide
 
-> **Version**: 3.0 — 2026-03-09 (Nova News prototype migration)
+> **Version**: 3.1 — 2026-03-11 (NovaNews brand colors fully implemented)
 > **Scope**: Every design token used across the React prototype and WordPress block theme.
 > **Rule**: This file is the single source of truth. If a value here conflicts with `theme.css` or `theme.json`, fix the implementation — not this document.
 
@@ -54,15 +54,28 @@
 
 ## 2. Brand Colours
 
-| Token | Slug | Hex | Dark Mode Hex | Usage |
+### 2.1 Primary Colors
+
+| Token Name | CSS Variable | Hex | Dark Mode Hex | Usage |
 |:---|:---|:---|:---|:---|
-| `Brand Red` | `primary` | `#D3000D` | `#D3000D` | Logo, primary accents |
-| `Brand Red (Alt)` | `primary-alt` | `#D70025` | `#D70025` | Buttons, hover states |
-| `Brand Navy` | `secondary` | `#09082F` | `#B0C8DC` | Headers, primary text, dark backgrounds |
-| `Navy Light` | `secondary-accent` | `#11104D` | `#8EADC8` | Accent bars, secondary backgrounds |
-| `White` | `base` | `#FFFFFF` | `#0F1923` | Page background |
-| `Tint` | `tertiary` | `#F0F0F0` | `#162233` | Card backgrounds, alternate sections |
-| `Border Base` | `border-light` | `#959595` | `#333333` | Borders, dividers |
+| `Brand Red` | `--custom-primary` | `#D3000D` | `#D3000D` | Logo, primary accents, display elements |
+| `Brand Red (Hover)` | `--custom-primary-2` | `#D70025` | `#D70025` | Buttons, hover states, interactive elements |
+| `Brand Navy` | `--brand-navy` | `#09082F` | `#09082F` | Headers, dark backgrounds, footer |
+| `Navy Light` | `--brand-navy-light` | `#11104D` | `#8EADC8` | Secondary accents (inverted in dark mode) |
+| `Navy Dark` | `--brand-navy-dark` | `#06051F` | `#06051F` | Pressed/active states |
+
+### 2.2 WordPress Preset Slugs
+
+These map to the CSS variables above via `--wp--preset--color--{slug}`:
+
+| Slug | CSS Variable | Description |
+|:---|:---|:---|
+| `primary` | `--custom-primary` | `#D3000D` |
+| `primary-alt` | `--custom-primary-2` | `#D70025` |
+| `secondary` | `--brand-navy` | `#09082F` |
+| `secondary-accent` | `--brand-navy-light` | `#11104D` |
+
+> **Implementation Note**: Variable names (`--custom-primary`, `--brand-navy`) are retained from the Die Papier codebase for backwards compatibility. Values have been updated to NovaNews brand colors.
 
 ---
 

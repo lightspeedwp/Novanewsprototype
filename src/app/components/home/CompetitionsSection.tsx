@@ -1,6 +1,6 @@
 import React from 'react';
 import { Gift, Trophy, Clock } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../common/SafeLink';
 import { getActiveCompetitions } from '../../data/competitions';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 
@@ -18,7 +18,7 @@ export const CompetitionsSection = () => {
         <div className="flex items-center justify-between mb-6 pb-4 border-b-2 border-orange-500">
           <div className="flex items-center gap-3">
             <Gift className="text-orange-600" size={32} />
-            {/* V2: editorial H2 — Roboto Serif font-normal, GRAD -50 */}
+            {/* Editorial H2 — Raleway semibold, fluid size */}
             <h2
               className="font-normal text-brand-navy dark:text-foreground font-heading"
               style={{
@@ -44,10 +44,10 @@ export const CompetitionsSection = () => {
           <Link
             key={featured.id}
             to={`/kompetisies/${featured.slug}`}
-            className="group md:col-span-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition-shadow relative"
+            className="group md:col-span-2 bg-gradient-to-r from-orange-500 to-red-500 overflow-hidden shadow-xl hover:shadow-2xl transition-shadow relative"
           >
             <div className="absolute top-4 left-4 z-10">
-              <span className="inline-flex items-center gap-2 bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+              <span className="inline-flex items-center gap-2 bg-yellow-400 text-yellow-900 px-4 py-2 text-sm font-bold shadow-lg">
                 <Trophy size={16} />
                 LESERSKOMPETISIE
               </span>
@@ -63,11 +63,11 @@ export const CompetitionsSection = () => {
               </div>
 
               <div className="md:w-1/2 p-8 flex flex-col justify-center text-white">
-                <span className="inline-block bg-white/20 text-white px-3 py-1 rounded-full text-xs font-bold mb-4 w-fit">
+                <span className="inline-block bg-white/20 text-white px-3 py-1 text-xs font-bold mb-4 w-fit">
                   {featured.category}
                 </span>
 
-                {/* V2: featured card H3 — Roboto Serif font-normal, GRAD -50 */}
+                {/* Featured card H3 — Raleway semibold, fluid size */}
                 <h3
                   className="font-normal mb-4 font-heading text-white"
                   style={{
@@ -91,7 +91,7 @@ export const CompetitionsSection = () => {
                   </div>
                 </div>
 
-                <span className="bg-white text-orange-600 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition-colors w-fit">
+                <span className="bg-white text-orange-600 px-8 py-3 font-bold hover:bg-yellow-300 transition-colors w-fit">
                   Neem nou deel!
                 </span>
               </div>
@@ -103,7 +103,7 @@ export const CompetitionsSection = () => {
             <Link
               key={comp.id}
               to={`/kompetisies/${comp.slug}`}
-              className="group bg-white dark:bg-card rounded-lg overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-xl transition-shadow"
+              className="group bg-white dark:bg-card overflow-hidden shadow-md dark:shadow-[var(--shadow-dark-300)] hover:shadow-xl transition-shadow"
             >
               <div className="relative h-48 overflow-hidden">
                 <ImageWithFallback
@@ -113,7 +113,7 @@ export const CompetitionsSection = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                 <div className="absolute top-3 left-3">
-                  <span className="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                  <span className="inline-block bg-orange-500 text-white px-3 py-1 text-xs font-bold">
                     Wen
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export const CompetitionsSection = () => {
                   </div>
                 </div>
 
-                <span className="block w-full text-center bg-brand-red text-white py-2 rounded font-bold group-hover:bg-brand-red-hover transition-colors text-sm">
+                <span className="block w-full text-center bg-brand-red text-white py-2 font-bold group-hover:bg-brand-red-hover transition-colors text-sm">
                   Neem nou deel
                 </span>
               </div>
@@ -147,10 +147,10 @@ export const CompetitionsSection = () => {
           ))}
         </div>
 
-        <div className="mt-8 bg-gradient-to-r from-yellow-100 dark:from-competition-dark-from to-orange-100 dark:to-competition-dark-to rounded-lg p-6 border-2 border-yellow-300 dark:border-yellow-700/50">
+        <div className="mt-8 bg-gradient-to-r from-yellow-100 dark:from-competition-dark-from to-orange-100 dark:to-competition-dark-to p-6 border-2 border-yellow-300 dark:border-yellow-700/50">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              {/* V2: CTA H3 — Roboto Serif font-normal, GRAD -50 */}
+              {/* CTA H3 — Raleway semibold, fluid size */}
               <h3
                 className="font-normal text-brand-navy dark:text-foreground mb-2 font-heading"
                 style={{
@@ -168,7 +168,7 @@ export const CompetitionsSection = () => {
             </div>
             <Link
               to="/kompetisies"
-              className="bg-brand-red text-white px-8 py-3 rounded font-bold hover:bg-brand-red-hover transition-colors"
+              className="bg-brand-red text-white px-8 py-3 font-bold hover:bg-brand-red-hover transition-colors"
             >
               Sien alle kompetisies
             </Link>

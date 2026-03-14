@@ -15,14 +15,14 @@ import { Newspaper } from '../components/icons/NewspaperIcon';
 export const ABOUT_HERO = {
   label: "Sedert 2026",
   title: "Gehalte-joernalistiek in Afrikaans",
-  subtitle: "Die Papier is jou nuwe Afrikaanse koerant wat gehalte-joernalistiek en diskoers oor die aspirasies en frustrasies van Afrikaanse lesers bied.",
+  subtitle: "Nova News is jou nuwe Afrikaanse koerant wat gehalte-joernalistiek en diskoers oor die aspirasies en frustrasies van Afrikaanse lesers bied.",
   image: "https://images.unsplash.com/photo-1581508512961-0e3b9524db40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuZXdzcGFwZXIlMjBwcmludGluZyUyMHByZXNzJTIwYWZyaWthYW5zfGVufDF8fHx8MTc3MDk3MzE4OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
 };
 
 export const QUICK_LINKS = [
   {
     title: 'Ons span',
-    description: 'Ontmoet die redaksionele span van Die Papier.',
+    description: 'Ontmoet die redaksionele span van Nova News.',
     href: '/oor-ons/redaksie',
     icon: Users,
     color: 'bg-blue-50 text-blue-700',
@@ -36,7 +36,7 @@ export const QUICK_LINKS = [
   },
   {
     title: 'Teken in',
-    description: 'Kry Die Papier digitaal, of by jou voordeur afgelewer.',
+    description: 'Kry Nova News digitaal, of by jou voordeur afgelewer.',
     href: '/inteken',
     icon: Newspaper,
     color: 'bg-green-50 text-green-700',
@@ -60,19 +60,19 @@ export const QUICK_LINKS = [
 export const ABOUT_INTRO = {
   title: "Meer oor ons",
   paragraphs: [
-    "Die Papier is 'n weeklikse nasionale koerant op die voorpunt van die week se nuus en die naweek se gebeure. Dit verskyn Vrydae.",
+    "Nova News is 'n weeklikse nasionale koerant op die voorpunt van die week se nuus en die naweek se gebeure. Dit verskyn Vrydae.",
     "Ons nooi oud en jonk op 'n opwindende reis wat nuus, vermaak, leefstyl, sport, skole en nuusontledings van gehalte insluit.",
-    "Die Papier bevorder diskoers oor verskillende standpunte vir 'n ingeligte leserskap. Ons voel sterk oor 'n vrye media in 'n regverdige samelewing, met 'n sterk fokus op lesers se frustrasies en aspirasies \u2013 en is meermale ietwat omstrede."
+    "Nova News bevorder diskoers oor verskillende standpunte vir 'n ingeligte leserskap. Ons voel sterk oor 'n vrye media in 'n regverdige samelewing, met 'n sterk fokus op lesers se frustrasies en aspirasies \u2013 en is meermale ietwat omstrede."
   ]
 };
 
 export const NOVUS_MEDIA = {
   title: "Novus Media",
   paragraphs: [
-    "Die Papier is 'n publikasie van Novus Media, 'n afdeling van Novus Holdings. Ons is daartoe verbind om betroubare, relevante nuus aan lesers oor Suid-Afrika heen in 'n gedrukte formaat en aanlyn te lewer.",
+    "Nova News is 'n publikasie van Novus Media, 'n afdeling van Novus Holdings. Ons is daartoe verbind om betroubare, relevante nuus aan lesers oor Suid-Afrika heen in 'n gedrukte formaat en aanlyn te lewer.",
     "Novus Media publiseer 21 gratis plaaslike nuustitels oor die Kaapse Skiereiland, Boland, Oos-Kaap, Vrystaat en Noord-Kaap heen. Novus Media bereik elke week sowat 4 miljoen lesers aanlyn en in druk.",
     "novanews.co.za is ons webwerf vir internasionale, nasionale en plaaslike nuus, in Afrikaans en Engels. Dit bied gratis toegang tot nuus vir ons diverse leserskap.",
-    "Deur Die Papier bied ons 'n nasionale platform vir Afrikaanse nuus wat saak maak.",
+    "Deur Nova News bied ons 'n nasionale platform vir Afrikaanse nuus wat saak maak.",
     "Ons missie is om 'n volhoubare nuusmedia-onderneming te bedryf wat die behoeftes en belange van lesers en adverteerders bevorder. Terwyl ons gedrukte plaaslike koerant steeds relevante nuus van gehalte lewer, benut ons innoverende digitale platforms om optimale nuusinhoud te verseker vir 'n diverse leserskap.",
     "Die gewilde publikasies rooi rose, Soccer Laduma en Kick Off is ook publikasies van Novus Media."
   ]
@@ -81,9 +81,9 @@ export const NOVUS_MEDIA = {
 export const NOVUS_HOLDINGS = {
   title: "Novus Holdings",
   paragraphs: [
-    "Novus Holdings word al meer as 'n eeu lank bedryf en is op die Johannesburgse aandelebeurs genoteer. Novus Holdings is een van Suider-Afrika se grootste maatskappye op die gebied van drukwerk, uitgewery en verpakkingsvervaardiging. Onder leiding van Andr\u00e9 van der Veen, uitvoerende hoof, bied Novus uitgebreide oplossings vir kort, medium- en lang termyn drukbehoeftes, insluitend tydskrifte, kleinhandel-invoegsels, katalogusse, boeke, koerante, opvoedkundige materiaal en sekuriteitsprodukte.",
+    "Novus Holdings word al meer as 'n eeu lank bedryf en is op die Johannesburgse aandelebeurs genoteer. Novus Holdings is een van Suider-Afrika se grootste maatskappye op die gebied van drukwerk, uitgewery en verpakkingsvervaardiging. Onder leiding van André van der Veen, uitvoerende hoof, bied Novus uitgebreide oplossings vir kort, medium- en lang termyn drukbehoeftes, insluitend tydskrifte, kleinhandel-invoegsels, katalogusse, boeke, koerante, opvoedkundige materiaal en sekuriteitsprodukte.",
     "Die maatskappy spesialiseer ook in volhoubare papierverpakking, sowel as sekuriteitsprodukte en etikette.",
-    "Die Papier is trots om deel te wees van hierdie nalatenskap van uitnemendheid in die Afrikaanse mediabedryf."
+    "Nova News is trots om deel te wees van hierdie nalatenskap van uitnemendheid in die Afrikaanse mediabedryf."
   ]
 };
 
