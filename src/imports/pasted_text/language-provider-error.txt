@@ -1,0 +1,73 @@
+Oeps! Iets het verkeerd geloop
+Ons is jammer, maar daar was 'n fout met die bladsy. Ons span is bewus van die probleem en werk daaraan om dit reg te stel.
+
+Tegniese besonderhede (slegs sigbaar in ontwikkelingsmodus)
+Fout: Error: useLanguage must be used within a LanguageProvider
+
+
+    at CategoryPage (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/pages/Category.tsx:34:32)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at RenderedRoute (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:6296:26)
+    at Outlet (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:7077:26)
+    at Suspense
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at main
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at MainContentWrapper (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/components/common/SkipToContent.tsx:41:38)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at div
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at MainLayout (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/components/layouts/MainLayout.tsx:48:30)
+    at RenderedRoute (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:6296:26)
+    at Outlet (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:7077:26)
+    at Suspense
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at CartProvider (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/context/CartContext.tsx:22:32)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at DevLanguageProvider (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/context/DevLanguageContext.tsx:32:39)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at LanguageProvider (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/context/LanguageContext.tsx?t=1773552376184:1729:36)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at ThemeProvider (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/context/ThemeContext.tsx:59:33)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at ErrorBoundary (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/src/app/components/common/ErrorBoundary.tsx:19:5)
+    at https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:290:12522
+    at FGCmp (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/@id/fginspector:3:55)
+    at RootLayout
+    at RenderedRoute (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:6296:26)
+    at RenderErrorBoundary (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:6206:5)
+    at DataRoutes (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:6994:3)
+    at Router (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:7086:13)
+    at RouterProvider (https://app-b6w7q7rg6tzvxx2c4zh3k5f24n52cc4ws7a6mfarznb5zsbmo24q.makeproxy-c.figma.site/node_modules/.vite/deps/react-router.js?v=4c4ac5eb:6760:3)
+    at App
+    at sm (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:117:4420)
+    at O (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:572:13253)
+    at ri (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:626:13959)
+    at bJ (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:643:10311)
+    at div
+    at sC (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:117:13984)
+    at T1 (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:633:234768)
+    at yN (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:633:245893)
+    at oX (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:102:154139)
+    at hi (https://www.figma.com/webpack-artifacts/assets/code_components_preview_iframe-f4fd20809e153e7b.min.js.br:436:8433)
+Probeer weer
+Terug na tuisblad
+As die probleem voortduur, kontak ons gerus by redaksie@novanews.co.za

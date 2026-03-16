@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Comprehensive Translations Update (2026-03-14) — 34 new translation keys for category pages and common UI
+- Category page translations (17 EN + 17 AF) — unique descriptions for all 7 categories
+- Common UI translations (previous, next, page, of, by, in, on) — pagination and metadata labels
+- Category hero section translations — "Latest from {category}", "Popular now"
+- SEO-optimized category meta descriptions in English and Afrikaans
+- Route Verification & Navigation Fixes (2026-03-14) — comprehensive route verification across all pages
+- Footer legal menu translation keys (5 EN + 5 AF) — Legal, Cookie Policy, AI Policy, Comment Policy, Returns Policy
 - Footer and Mobile Menu Navigation Expansion (2026-03-14) — comprehensive link coverage for improved UX
 - Footer expanded from 4 to 5 columns with complete site navigation (Categories, Content, Services, Nova News, Legal)
 - Mobile menu expanded with Weather and Verkeer links in secondary navigation (11 total links)
@@ -37,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Language toggle button styling updated with light mode support (navy text, white background, improved visibility)
+- Category page SEO meta descriptions now unique for all 7 categories (EN + AF)
 - Footer navigation now includes all important site links organized into 5 logical columns
 - Mobile menu secondary section expanded from 9 to 11 links with icons for all items
 - Footer legal links updated to include sitemap as the last item
@@ -52,6 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Policy route inconsistencies corrected (Comment Policy: `/beleid/kommentaarbeleid`, Returns Policy: `/beleid/terugsendingsbeleid`)
+- Footer legal menu translation keys added (5 EN + 5 AF) — all links now properly translated
+- Navigation links updated to match actual routes in routes.tsx
 - Remaining "Die Papier" references identified in 26 files (catalogued in branding audit report)
 
 ### Removed
